@@ -1,6 +1,5 @@
 using UnityEngine;
 using Unity.Netcode;
-using Unity.VisualScripting;
 
 public class HP : NetworkBehaviour
 {
@@ -9,6 +8,7 @@ public class HP : NetworkBehaviour
 
     /// <summary>
     /// HPの初期設定
+    /// これでサーバー管理型になる
     /// </summary>
     public NetworkVariable<int> playerHP = new NetworkVariable<int>(
         GameConst.MAX_HP,
