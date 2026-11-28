@@ -23,7 +23,7 @@ using System;
  */
 
 /// <summary>
-/// 依存関係を無くすためのイベントシステム
+/// サーバー単位のアクションシステム
 /// </summary>
 public class ServerActionData
 {

@@ -110,3 +110,31 @@ public enum eMatchPhase
 
 
 }
+/// <summary>
+/// 弾が当たった個所
+/// </summary>
+
+public enum eHitBox
+{
+    Invalid = -1,
+    /// <summary>
+    /// 頭
+    /// </summary>
+    Head,
+    /// <summary>
+    /// 胴体
+    /// </summary>
+    Body,
+    /// <summary>
+    /// 足
+    /// </summary>
+    Leg,
+    /// <summary>
+    /// 腕
+    /// </summary>
+    Arm,
+    /// <summary>
+    /// 最大数
+    /// </summary>
+    Max,
+}

@@ -1,6 +1,4 @@
 
-using Unity.Android.Gradle;
-
 public class GameConst
 {
 
@@ -33,7 +31,6 @@ public class GameConst
 
     //最大人数
     public const int MAX_MATCH_COUNT = 8;
-    
 
 
     //=======================================================================
@@ -64,7 +61,15 @@ public class GameConst
     //   プレイヤーの定数
     //=======================================================================
 
+    // プレイヤーの最大HP
     public const int MAX_HP = 150;
+
+    // 部位ごとのダメージ倍率
+    //武器ごとに倍率変えるなら武器のエクセルで変える
+    public const float HEAD_DAMAGE_RATE = 2.0f;
+    public const float BODY_DAMAGE_RATE = 1.0f;
+    public const float LEG_DAMAGE_RATE = 0.75f;
+    public const float ARM_DAMAGE_RATE = 0.75f;
 
     //=======================================================================
     //   テキスト表示の定数
