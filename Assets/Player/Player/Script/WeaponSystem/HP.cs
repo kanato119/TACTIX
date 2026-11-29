@@ -40,7 +40,7 @@ public class HP : NetworkBehaviour
         }
 
         // ActionDataが取得できているか確認
-        if (_playerManager.ActionData == null)
+        if (_playerManager.actionData == null)
         {
             Debug.LogError("ActionDataがnullです！");
             return;
@@ -50,7 +50,7 @@ public class HP : NetworkBehaviour
         playerHP.OnValueChanged += OnHPChanged;
 
         // Spawn直後のHPも通知
-        _playerManager.ActionData.HealthChanged(playerHP.Value);
+        _playerManager.actionData.HealthChanged(playerHP.Value);
     }
 
     /// <summary>
@@ -70,7 +70,7 @@ public class HP : NetworkBehaviour
     private void OnHPChanged(int previousValue, int newValue)
     {
         // HP変更をPlayerActionDataに通知
-        _playerManager.ActionData.HealthChanged(newValue);
+        _playerManager.actionData.HealthChanged(newValue);
     }
     /// <summary>
     /// 部位ごとのダメージ計算処理

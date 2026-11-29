@@ -37,12 +37,12 @@ public class MatchManager : NetworkBehaviour
     {
         if (!IsServer) return;
 
+        ChangeMatchStatus(eMatchPhase.BeforeBattle);
         switch (_gameType)
         {
             case (int)eGameType.Deathmatch:
                 //ここでセットする
 
-              
 
                 break;
             case (int)eGameType.TeamBattle:
@@ -61,12 +61,20 @@ public class MatchManager : NetworkBehaviour
     {
 
         if (!IsServer) return;
+
+        if (matchStatus != eMatchPhase.Battle) return;
+
+        ChangeMatchStatus(eMatchPhase.Battle);
+
+        
+
         switch (_gameType)
         {
             case (int)eGameType.Deathmatch:
                 //ここでセットする
 
                 DeathMatchManager.instance.GameStart();
+
 
                 break;
             case (int)eGameType.TeamBattle:
@@ -76,6 +84,24 @@ public class MatchManager : NetworkBehaviour
         }
 
 
+    }
+
+    private void Update()
+    {
+        if (!IsServer) return;
+        //マッチのステータスで処理を分ける
+        switch (matchStatus)
+        {
+            case eMatchPhase.BeforeBattle:
+                WaitMatch();
+                break;
+            case eMatchPhase.Battle:
+                PlayMatch();
+                break;
+            case eMatchPhase.Result:
+                MatchFinish();
+                break;
+        }
     }
 
     /// <summary>
@@ -89,10 +115,17 @@ public class MatchManager : NetworkBehaviour
         {
             case (int)eGameType.Deathmatch:
                 //ここでセットする
-
+                //１リザルトを呼ぶ
+                //２ゲーム開始前の画面に戻す
+                //（出来たら）2で再プレイをするの処理を呼ぶ
+                Debug.Log("DeathMatchのリザルト画面を呼ぶ");
                 break;
             case (int)eGameType.TeamBattle:
                 //ここでセットする
+                //１リザルトを呼ぶ
+                //２ゲーム開始前の画面に戻す
+                //（出来たら）2で再プレイをするの処理を呼ぶ
+                Debug.Log("TeamBattleのリザルト画面を呼ぶ");
 
                 break;
         }

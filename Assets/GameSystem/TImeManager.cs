@@ -112,7 +112,7 @@ public class TimeManager : NetworkBehaviour
     }
 
 
-    private IEnumerator TimerServer()
+    public IEnumerator TimerServer()
     {
         // 試合開始前・試合終了後は処理しない
         if (!isGames) yield break;
