@@ -1167,6 +1167,7 @@ GameObject:
   - component: {fileID: 893637094403239808}
   - component: {fileID: 6740130786746690232}
   - component: {fileID: 1733157831306833394}
+  - component: {fileID: 8714035843599588111}
   m_Layer: 0
   m_Name: Player_1 4
   m_TagString: Enemy
@@ -1366,10 +1367,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HP
   ShowTopMostFoldoutHeaderGroup: 1
-  NOW_HP: 150
-  MAX_HP: 150
-  HPText: {fileID: 5450697960725241685}
-  isDead: 1
+  playerHP:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 150
 --- !u!114 &6740130786746690232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1433,6 +1435,18 @@ MonoBehaviour:
   UseRigidBodyForMotion: 1
   AutoUpdateKinematicState: 1
   AutoSetKinematicOnDespawn: 1
+--- !u!114 &8714035843599588111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5315236170500659714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecbdaf38fe0e3ef4c89082da5f203a5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
 --- !u!1 &5695690021223912388
 GameObject:
   m_ObjectHideFlags: 0

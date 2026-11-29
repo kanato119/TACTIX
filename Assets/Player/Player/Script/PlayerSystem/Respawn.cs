@@ -54,7 +54,7 @@ public class Respawn : MonoBehaviour
 
         obj.transform.position = spawnPoint.position;
 
-        PlayerHP.NOW_HP = 150;
+        //PlayerHP.NOW_HP = 150;
 
         obj.SetActive(true);
 

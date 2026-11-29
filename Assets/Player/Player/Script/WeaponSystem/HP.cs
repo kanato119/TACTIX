@@ -32,6 +32,20 @@ public class HP : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
+        // PlayerManagerが取得できているか確認
+        if (_playerManager == null)
+        {
+            Debug.LogError("PlayerManagerが取得できていません！");
+            return;
+        }
+
+        // ActionDataが取得できているか確認
+        if (_playerManager.ActionData == null)
+        {
+            Debug.LogError("ActionDataがnullです！");
+            return;
+        }
+
         // HP変更イベントを登録
         playerHP.OnValueChanged += OnHPChanged;
 

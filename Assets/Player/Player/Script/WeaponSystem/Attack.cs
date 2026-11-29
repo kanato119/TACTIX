@@ -27,25 +27,25 @@ public class Attack : MonoBehaviour
             return;
         }
 
-        PlayerHP.NOW_HP -= damage;
+        //PlayerHP.NOW_HP -= damage;
 
         Debug.Log("敵にダメージ: " + damage);
-        Debug.Log("敵の残りHP: " + PlayerHP.NOW_HP);
+        //Debug.Log("敵の残りHP: " + PlayerHP.NOW_HP);
 
         //HPが0になったら
-        if (PlayerHP.NOW_HP <= 0)
-        {
-            //0以下にならないようにする
-            PlayerHP.NOW_HP = 0;
-            Debug.Log("PlayerのHPが0");
+        //if (PlayerHP.NOW_HP <= 0)
+        //{
+        //    //0以下にならないようにする
+        //    PlayerHP.NOW_HP = 0;
+        //    Debug.Log("PlayerのHPが0");
 
-            //オブジェクト破棄
-            //Destroy(obj);
+        //    //オブジェクト破棄
+        //    //Destroy(obj);
 
-            obj.SetActive(false);
+        //    obj.SetActive(false);
 
-            Respawn.instance.Respawn_Mode(obj);
+        //    Respawn.instance.Respawn_Mode(obj);
 
-        }
+        //}
     }
 }
