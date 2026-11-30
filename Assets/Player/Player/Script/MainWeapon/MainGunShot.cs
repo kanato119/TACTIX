@@ -1,4 +1,3 @@
-using InfimaGames.LowPolyShooterPack;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -55,12 +54,20 @@ public class MainGunShot : NetworkBehaviour
         NetworkVariableWritePermission.Server
         );
 
+    private NetworkObject playerNetworkObject;
 
     private void Awake()
     {
         instance = this;
 
-        weaponData = GetComponent<MainWeaponData>();
+        weaponData = GetComponentInParent<MainWeaponData>();
+
+        playerNetworkObject = GetComponentInParent<NetworkObject>();
+
+        if (playerNetworkObject == null)
+        {
+            Debug.LogError("PlayerのNetworkObjectが見つかりません");
+        }
 
     }
     // Start is called before the first frame update

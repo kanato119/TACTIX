@@ -1,4 +1,3 @@
-using InfimaGames.LowPolyShooterPack;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -40,6 +39,8 @@ public class SubGunShot : NetworkBehaviour
 
     SubWeaponData weaponData;
 
+    private NetworkObject playerNetworkObject;
+
     ///networkvariable
     ///弾数の同機
     public NetworkVariable<int> AmmoCount = new NetworkVariable<int>(
@@ -61,6 +62,9 @@ public class SubGunShot : NetworkBehaviour
 
         weaponData = GetComponent<SubWeaponData>();
 
+        weaponData = GetComponentInParent<SubWeaponData>();
+
+        playerNetworkObject = GetComponentInParent<NetworkObject>();
     }
     // Start is called before the first frame update
     void Start()
