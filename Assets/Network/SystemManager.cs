@@ -12,6 +12,7 @@ public class SystemManager : MonoBehaviour
     {
         //Manager関連の初期化
         await SessionManager.instance.Initalize();
+
         //Server側でアクションデータを管理する
         serverAction = new ServerActionData();
 

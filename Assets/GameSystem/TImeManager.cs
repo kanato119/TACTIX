@@ -97,10 +97,8 @@ public class TimeManager : NetworkBehaviour
     {
         isGames = false;
 
-        ServerActionData.serverAction
-
-
-
+        // 時間終了イベントを発火
+        SystemManager.serverAction.TimerEnd();
     }
 
 
