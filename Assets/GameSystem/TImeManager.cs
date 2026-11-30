@@ -1,3 +1,4 @@
+
 using TMPro;
 using UnityEngine;
 using Unity.Netcode;
@@ -6,12 +7,15 @@ using System;
 
 /// <summary>
 /// サーバー側から処理する時間処理
+/// MatchTypeは知らなくていい
 /// </summary>
 public class TimeManager : NetworkBehaviour
 {
     public static TimeManager Instance { get; private set; }
 
     public bool isGames { get; private set; }
+
+    private Coroutine _timerCoroutine;
 
     private void Awake()
     {
@@ -37,13 +41,42 @@ public class TimeManager : NetworkBehaviour
         base.OnDestroy();
     }
 
+    private ServerActionData _actionData;
+
     /// <summary>
     /// ホストのスポーン時に初期化する関数
+    /// イベントを初期化
     /// </summary>
     public override void OnNetworkSpawn()
     {
+        base.OnNetworkSpawn();
+
         if (!IsServer) return;
 
+        _actionData = SystemManager.serverAction;
+
+        if (_actionData == null)
+        {
+            Debug.LogError("ServerActionDataが初期化されていません");
+            return;
+        }
+
+        _actionData.OnTimerSetRequested += StartTimer;
+    }
+
+    /// <summary>
+    /// ネットワークからデスポーンしたときにイベントを解除
+    /// </summary>
+    public override void OnNetworkDespawn()
+    {
+        if (IsServer && _actionData != null)
+        {
+            _actionData.OnTimerSetRequested -= StartTimer;
+        }
+
+        StopTimer();
+
+        base.OnNetworkDespawn();
     }
 
     /// <summary>
@@ -54,40 +87,58 @@ public class TimeManager : NetworkBehaviour
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
 
-    private int gameType;
-    private void GetGameType()
-    {
-        if (SessionManager.instance == null) return;
-        gameType = SessionManager.instance.GetGameTypeValue();
-    }
-
     /// <summary>
     /// 時間をサーバーにセットする関数
     /// </summary>
     public void SetTime(float time)
     {
-        if ((!IsServer)) return;    
+        if (!IsServer) return;
 
-        timer.Value = time;
-
-        //０以下にならないよう
-        timer.Value = Mathf.Max(timer.Value, 0.0f);
+        // 0以下にならないようにする
+        timer.Value = Mathf.Max(time, 0.0f);
     }
 
-    public void GameStart()
+    /// <summary>
+    /// 時間計測を開始する関数
+    /// </summary>
+    public void StartTimer(float time)
     {
         if (!IsServer) return;
-        if (isGames) return;
 
-      
+        // すでに動いているタイマーを停止
+        StopTimer();
+
+        // 時間を設定
+        SetTime(time);
+
+        // 0秒なら開始しない
+        if (timer.Value <= 0)
+        {
+            TimeUp();
+            return;
+        }
 
         isGames = true;
 
-        //StartCoroutine
-        //コルーチンを開始するために使用されるUnityのメソッド
-        //処理を一時停止して、指定された時間が経過した後に再開することができる
-        //今回は、サーバー側でタイマーを管理するために使用される（毎フレーム同機処理を行いたくないから）
-        StartCoroutine(TimerServer());
+        // StartCoroutine
+        // コルーチンを開始するために使用されるUnityのメソッド
+        // 処理を一時停止して、指定された時間が経過した後に再開することができる
+        // 今回は、サーバー側でタイマーを管理するために使用される（毎フレーム同期処理を行いたくないから）
+        _timerCoroutine = StartCoroutine(TimerServer());
+    }
+
+    /// <summary>
+    /// タイマーを停止する関数
+    /// </summary>
+    public void StopTimer()
+    {
+        isGames = false;
+
+        if (_timerCoroutine != null)
+        {
+            StopCoroutine(_timerCoroutine);
+            _timerCoroutine = null;
+        }
     }
 
     /// <summary>
@@ -95,12 +146,11 @@ public class TimeManager : NetworkBehaviour
     /// </summary>
     private void TimeUp()
     {
-        isGames = false;
+        StopTimer();
 
         // 時間終了イベントを発火
-        SystemManager.serverAction.TimerEnd();
+        _actionData?.TimerEnd();
     }
-
 
     public IEnumerator TimerServer()
     {
@@ -109,13 +159,13 @@ public class TimeManager : NetworkBehaviour
 
         while (timer.Value > 0)
         {
-            ///1秒ごとにタイマーを減らす
+            // 1秒ごとにタイマーを減らす
             yield return new WaitForSeconds(1f);
 
             // 試合が途中で終了した場合は処理を抜ける
             if (!isGames) yield break;
 
-            timer.Value--;
+            timer.Value = Mathf.Max(timer.Value - 1f, 0f);
 
             if (timer.Value <= 0)
             {
@@ -123,5 +173,15 @@ public class TimeManager : NetworkBehaviour
                 yield break;
             }
         }
+
+        _timerCoroutine = null;
+    }
+
+    private void MatchReset()
+    {
+        if (!IsServer) return;
+
+        StopTimer();
+
     }
 }

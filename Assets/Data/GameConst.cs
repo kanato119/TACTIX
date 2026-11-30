@@ -1,4 +1,6 @@
 
+using Unity.VisualScripting;
+
 public class GameConst
 {
 
@@ -40,7 +42,8 @@ public class GameConst
     //デスマッチの時間
     public const float MAX_DEATHMATCH_TIME = 300.0f;
 
-
+    //試合開始前のカウントダウン
+    public const float DEATHMATCH_COUNTDOWN = 5.0f;
 
     //=======================================================================
     //   アンレートの定数
@@ -48,6 +51,12 @@ public class GameConst
 
     //チームバトルの時間
     public const float MAX_TEAMBATTLE_TIME = 120.0f;
+
+    //最大試合数
+    public const int MAX_TEAMBATTLE_COUNT = 5;
+
+    //必要勝利数
+    public const int VICTORY_TEAMBATTLE_POINT = 3;
 
     public static readonly string POINT_MATCHPOINT_TEXT = "MATCHPOINT";
     public static readonly string PHASE_PURCHASE_TEXT = "購入フェーズ";

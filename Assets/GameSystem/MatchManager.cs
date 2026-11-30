@@ -34,6 +34,7 @@ public class MatchManager : NetworkBehaviour
         // サーバーだけイベントを登録
         if (!IsServer) return;
         if (selectGame == null) return;
+        _actionData = SystemManager.serverAction;
 
         //終了処理のイベント
         _actionData.OnTimerEnd += MatchFinish;
@@ -46,31 +47,34 @@ public class MatchManager : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        if (IsServer && SystemManager.serverAction != null)
-        {
-            SystemManager.serverAction.OnTimerEnd -= MatchFinish;
-        }
+        if (!IsServer) return;
+
+        //登録イベント解除
+        _actionData.OnTimerEnd -= MatchFinish;
+        _actionData.OnGameStart -= PlayMatch;
+        _actionData.OnGameWait -= WaitMatch;
 
         base.OnNetworkDespawn();
     }
 
     /// <summary>
-    /// マッチ開始までの処理
+    /// 試合前待機
     /// </summary>
     /// <param name="value"></param>
     private void WaitMatch()
     {
         if (!IsServer) return;
 
+
         switch (_gameType)
         {
             case (int)eGameType.Deathmatch:
                 //ここでセットする
-
-
+                //カウントダウン
                 break;
             case (int)eGameType.TeamBattle:
                 //ここでセットする
+                //購入フェーズ
 
                 break;
         }
@@ -88,23 +92,20 @@ public class MatchManager : NetworkBehaviour
 
         if (matchStatus != eMatchPhase.Battle) return;
 
-        if(TimeManager.Instance)
-        
-
-        switch (_gameType)
-        {
-            case (int)eGameType.Deathmatch:
-                //ここでセットする
-
-                DeathMatchManager.instance.GameStart();
+        if (TimeManager.Instance)
 
 
-                break;
-            case (int)eGameType.TeamBattle:
-                //ここでセットする
+            switch (_gameType)
+            {
+                case (int)eGameType.Deathmatch:
+                    //ここでセットする
+                    SystemManager.serverAction.TimerSetRequested(GameConst.MAX_DEATHMATCH_TIME);
+                    break;
+                case (int)eGameType.TeamBattle:
+                    //ここでセットする
 
-                break;
-        }
+                    break;
+            }
 
 
     }
@@ -121,7 +122,7 @@ public class MatchManager : NetworkBehaviour
             case eMatchPhase.Battle:
                 PlayMatch();
                 break;
-         
+
         }
     }
 

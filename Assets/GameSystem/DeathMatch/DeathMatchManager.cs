@@ -1,72 +1,127 @@
+
 using UnityEngine;
 using Unity.Netcode;
-using System.Collections;
-using System.Threading.Tasks;
 
 /// <summary>
 /// デスマッチだけのシステムを管理するクラス
 /// </summary>
 public class DeathMatchManager : NetworkBehaviour
 {
-
     private static DeathMatchManager _instance;
 
     public static DeathMatchManager instance
     {
-        get
-        {
-            if (_instance == null)
-            {
-                _instance = new DeathMatchManager();
-            }
-            return _instance;
-        }
+        get { return _instance; }
     }
-    private DeathMatchManager() { }
-
-    private TimeManager _time;
 
     private ServerActionData _actionData;
+
+    // デスマッチの進行状態
+    private enum DeathMatchPhase
+    {
+        Invalid= -1,
+        None,       // 開始前
+        Countdown,  // カウントダウン中
+        Battle,     // 戦闘中
+        Finished    // 終了
+    }
+
+    private DeathMatchPhase _phase = DeathMatchPhase.None;
+
+    private void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;
+    }
 
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
 
+        if (!IsServer) return;
 
-        _actionData = new ServerActionData();
+        // SystemManagerで作成した共有インスタンスを取得
+        _actionData = SystemManager.serverAction;
+
+        if (_actionData != null) return;
+        
+        // イベント登録
+        _actionData.OnGameStart += GameStart;
+        _actionData.OnTimerEnd += TimerEnd;
+        _actionData.OnMatchReset += MatchReset;
     }
 
+    public override void OnNetworkDespawn()
+    {
+        if (IsServer && _actionData != null)
+        {
+            // イベント解除
+            _actionData.OnGameStart -= GameStart;
+            _actionData.OnTimerEnd -= TimerEnd;
+            _actionData.OnMatchReset -= MatchReset;
+        }
+
+        if (_instance == this)
+        {
+            _instance = null;
+        }
+
+        base.OnNetworkDespawn();
+    }
+
+    /// <summary>
+    /// デスマッチ開始
+    /// </summary>
     public void GameStart()
     {
-        //ここでPlayerPositionをEnemyに設定する
-        //別クラスでやらせる
+        if (!IsServer) return;
 
-        _time.SetTime(GameConst.MAX_DEATHMATCH_TIME);
+        // 二重開始防止
+        if (_phase != DeathMatchPhase.None) return;
 
-        
+        // プレイヤーの配置など
+        // 別クラスに処理を任せる
+
+        // カウントダウン開始
+        _phase = DeathMatchPhase.Countdown;
+
+        _actionData.TimerSetRequested(GameConst.DEATHMATCH_COUNTDOWN);
     }
 
     /// <summary>
-    /// 試合中の処理
+    /// TimeManagerから時間終了通知を受け取る
     /// </summary>
-    public void GameUpdate()
+    private void TimerEnd()
     {
+        if (!IsServer) return;
 
-        //ゲームのステータスで処理を分ける
-         _time.TimerServer();
-    
-    
-    }
+        switch (_phase)
+        {
+            case DeathMatchPhase.Countdown:
 
-    /// <summary>
-    /// デスマッチ終了Flag
-    /// </summary>
-    private bool EndFlag()
-    {
-        //時間が０になったら終了する
-        
+                // カウントダウン終了
+                _phase = DeathMatchPhase.Battle;
 
-        return false;
+                // 実際の戦闘開始を通知
+                _actionData.BattleStarted();
+
+                // デスマッチの制限時間を設定
+                _actionData.TimerSetRequested(GameConst.MAX_DEATHMATCH_TIME);
+
+                break;
+
+            case DeathMatchPhase.Battle:
+
+                // 試合終了
+                GameFinish();
+
+                break;
+        }
     }
 
     /// <summary>
@@ -74,9 +129,24 @@ public class DeathMatchManager : NetworkBehaviour
     /// </summary>
     public void GameFinish()
     {
+        if (!IsServer) return;
+
+        if (_phase == DeathMatchPhase.Finished) return;
+
+        _phase = DeathMatchPhase.Finished;
+
         _actionData.GameEnd();
     }
 
+    /// <summary>
+    /// 試合状態をリセット
+    /// </summary>
+    private void MatchReset()
+    {
+        if (!IsServer) return;
+
+        _phase = DeathMatchPhase.None;
 
 
+    }
 }

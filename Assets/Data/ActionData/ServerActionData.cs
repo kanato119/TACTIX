@@ -29,7 +29,7 @@ public class ServerActionData
 {
 
     // 時間制限
-    public event Action<float> OnTimerChanged;
+    public event Action<float> OnTimerSetRequested;
     public event Action OnTimerEnd;
 
     // ゲーム進行
@@ -37,6 +37,9 @@ public class ServerActionData
     public event Action OnGameWait;
     public event Action OnGameEnd;
     public event Action OnMatchReset;
+
+    // 実際の戦闘開始
+    public event Action OnBattleStarted;
 
     // 勝利した側
     public event Action<int> OnWinnerChanged;
@@ -47,6 +50,10 @@ public class ServerActionData
 
     // プレイヤー死亡確定
     public event Action<ulong> OnPlayerDeathConfirmed;
+
+    // プレイヤー操作状態
+    public event Action<bool> OnPlayerMoveStateChanged;
+    public event Action<bool> OnPlayerShootStateChanged;
 
     // スコア変更
     public event Action<ulong, int> OnScoreChanged;
@@ -81,14 +88,18 @@ public class ServerActionData
     public void MatchReset()
         => OnMatchReset?.Invoke();
 
+    // 実際の戦闘開始
+    public void BattleStarted()
+        => OnBattleStarted?.Invoke();
+
 
     // =================================================================
     //      TimeManager
     // =================================================================
 
     // 時間制限
-    public void TimerChanged(float time)
-        => OnTimerChanged?.Invoke(time);
+    public void TimerSetRequested(float time)
+        => OnTimerSetRequested?.Invoke(time);
 
     public void TimerEnd()
         => OnTimerEnd?.Invoke();
@@ -117,6 +128,14 @@ public class ServerActionData
     // プレイヤー死亡確定
     public void PlayerDeathConfirmed(ulong clientID)
         => OnPlayerDeathConfirmed?.Invoke(clientID);
+
+    // プレイヤー移動許可・禁止
+    public void PlayerMoveStateChanged(bool state)
+        => OnPlayerMoveStateChanged?.Invoke(state);
+
+    // プレイヤー攻撃許可・禁止
+    public void PlayerShootStateChanged(bool state)
+        => OnPlayerShootStateChanged?.Invoke(state);
 
 
     // =================================================================
