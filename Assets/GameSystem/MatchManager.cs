@@ -10,6 +10,8 @@ public class MatchManager : NetworkBehaviour
     //マッチの共通の処理をここで書いて
     //eGameTypeの要素数を取得してSwhich文で分ける
     public eMatchPhase matchStatus { get; private set; }
+    //Serverのアクションデータ
+    private ServerActionData _actionData;
 
     SessionManager selectGame;
 
@@ -21,12 +23,33 @@ public class MatchManager : NetworkBehaviour
         return _gameType;
 
     }
+
+    /// <summary>
+    /// ここで初期化処理を行う
+    /// </summary>
     public override void OnNetworkSpawn()
     {
+        base.OnNetworkSpawn();
+
+        // サーバーだけイベントを登録
         if (!IsServer) return;
         if (selectGame == null) return;
 
-        _gameType = GetGameMode();
+        _actionData = new ServerActionData();
+
+        //時間が０になった時のイベントを取得する
+        _actionData.OnTimerEnd += MatchFinish;
+
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        if (IsServer && SystemManager.serverAction != null)
+        {
+            SystemManager.serverAction.OnTimerEnd -= MatchFinish;
+        }
+
+        base.OnNetworkDespawn();
     }
 
     /// <summary>
@@ -37,7 +60,6 @@ public class MatchManager : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        ChangeMatchStatus(eMatchPhase.BeforeBattle);
         switch (_gameType)
         {
             case (int)eGameType.Deathmatch:
@@ -64,8 +86,7 @@ public class MatchManager : NetworkBehaviour
 
         if (matchStatus != eMatchPhase.Battle) return;
 
-        ChangeMatchStatus(eMatchPhase.Battle);
-
+        if(TimeManager.Instance)
         
 
         switch (_gameType)
@@ -98,9 +119,7 @@ public class MatchManager : NetworkBehaviour
             case eMatchPhase.Battle:
                 PlayMatch();
                 break;
-            case eMatchPhase.Result:
-                MatchFinish();
-                break;
+         
         }
     }
 
@@ -111,6 +130,8 @@ public class MatchManager : NetworkBehaviour
     private void MatchFinish()
     {
         if (!IsServer) return;
+
+
         switch (_gameType)
         {
             case (int)eGameType.Deathmatch:
@@ -131,13 +152,4 @@ public class MatchManager : NetworkBehaviour
         }
     }
 
-    /// <summary>
-    /// マッチ中のステータスを変える
-    /// </summary>
-    public void ChangeMatchStatus(eMatchPhase MatchStatus)
-    {
-
-        matchStatus = MatchStatus;
-
-    }
 }

@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using Unity.Netcode;
 using System.Collections;
+using System;
 
 /// <summary>
 /// サーバー側から処理する時間処理
@@ -37,6 +38,15 @@ public class TimeManager : NetworkBehaviour
     }
 
     /// <summary>
+    /// ホストのスポーン時に初期化する関数
+    /// </summary>
+    public override void OnNetworkSpawn()
+    {
+        if (!IsServer) return;
+
+    }
+
+    /// <summary>
     /// サーバ側でしかTimerをいじれないようにする
     /// </summary>
     public NetworkVariable<float> timer = new NetworkVariable<float>(
@@ -64,15 +74,6 @@ public class TimeManager : NetworkBehaviour
         timer.Value = Mathf.Max(timer.Value, 0.0f);
     }
 
-    /// <summary>
-    /// ホストのスポーン時に初期化する関数
-    /// </summary>
-    public override void OnNetworkSpawn()
-    {
-        if (!IsServer) return;
-
-    }
-
     public void GameStart()
     {
         if (!IsServer) return;
@@ -96,18 +97,9 @@ public class TimeManager : NetworkBehaviour
     {
         isGames = false;
 
-        //ゲームタイプに応じて勝者を決定する処理を呼び出す
-        switch (gameType)
-        {
-            case (int)eGameType.Deathmatch:
-                DeathMatchResult.Instance.CheckWinner();
-                break;
-            case (int)eGameType.TeamBattle:
-                break;
-            default:
-                Debug.LogError("想定していないゲームタイプです!!");
-                break;
-        }
+        ServerActionData.serverAction
+
+
 
     }
 

@@ -123,7 +123,7 @@ public class SessionManager
 
     }
     /// <summary>
-    /// 選択したゲームモードのStrngを取得
+    /// 選択したゲームモードのStringを取得
     /// </summary>
     public string GetGameTypeString()
     {
@@ -144,8 +144,6 @@ public class SessionManager
     /// <returns></returns>
     public SessionOptions GetSessionOptions()
     {
-       
-
         return new SessionOptions
         {
             MaxPlayers = GameConst.MAX_MATCH_COUNT,
@@ -162,11 +160,6 @@ public class SessionManager
                     )
                 }
                 }
-        }.WithRelayNetwork();
-
-
-       
+        }.WithRelayNetwork();//Relayのネットワークで行う
     }
-
-
 }
