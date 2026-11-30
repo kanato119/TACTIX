@@ -40,8 +40,6 @@ public class MatchManager : NetworkBehaviour
         _actionData.OnTimerEnd += MatchFinish;
         //ゲーム開始のイベント
         _actionData.OnGameStart += PlayMatch;
-        //ゲーム開始前のイベント
-        _actionData.OnGameWait += WaitMatch;
 
     }
 
@@ -52,34 +50,11 @@ public class MatchManager : NetworkBehaviour
         //登録イベント解除
         _actionData.OnTimerEnd -= MatchFinish;
         _actionData.OnGameStart -= PlayMatch;
-        _actionData.OnGameWait -= WaitMatch;
 
         base.OnNetworkDespawn();
     }
 
-    /// <summary>
-    /// 試合前待機
-    /// </summary>
-    /// <param name="value"></param>
-    private void WaitMatch()
-    {
-        if (!IsServer) return;
 
-
-        switch (_gameType)
-        {
-            case (int)eGameType.Deathmatch:
-                //ここでセットする
-                //カウントダウン
-                break;
-            case (int)eGameType.TeamBattle:
-                //ここでセットする
-                //購入フェーズ
-
-                break;
-        }
-
-    }
 
     /// <summary>
     /// マッチ開始する時に呼ぶ関数
@@ -114,16 +89,9 @@ public class MatchManager : NetworkBehaviour
     {
         if (!IsServer) return;
         //マッチのステータスで処理を分ける
-        switch (matchStatus)
-        {
-            case eMatchPhase.BeforeBattle:
-                WaitMatch();
-                break;
-            case eMatchPhase.Battle:
-                PlayMatch();
-                break;
 
-        }
+        PlayMatch();
+
     }
 
     /// <summary>

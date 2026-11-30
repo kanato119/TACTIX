@@ -62,6 +62,8 @@ public class TimeManager : NetworkBehaviour
         }
 
         _actionData.OnTimerSetRequested += StartTimer;
+        //ゲームリセットのイベント
+        _actionData.OnMatchReset += MatchReset;
     }
 
     /// <summary>
@@ -72,6 +74,7 @@ public class TimeManager : NetworkBehaviour
         if (IsServer && _actionData != null)
         {
             _actionData.OnTimerSetRequested -= StartTimer;
+            _actionData.OnMatchReset -= MatchReset;
         }
 
         StopTimer();
@@ -177,6 +180,10 @@ public class TimeManager : NetworkBehaviour
         _timerCoroutine = null;
     }
 
+    /// <summary>
+    /// timerリセット関数
+    /// リザルトに行くときに呼ぶ
+    /// </summary>
     private void MatchReset()
     {
         if (!IsServer) return;
