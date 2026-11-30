@@ -40,6 +40,7 @@ public class MatchManager : NetworkBehaviour
         _actionData.OnTimerEnd += MatchFinish;
         //ゲーム開始のイベント
         _actionData.OnGameStart += PlayMatch;
+   
 
     }
 
@@ -121,6 +122,8 @@ public class MatchManager : NetworkBehaviour
 
                 break;
         }
+        //リザルトを出している間にリセットする
+        _actionData.MatchReset();
     }
 
 }
