@@ -76,7 +76,7 @@ public class TeamBattleManager: NetworkBehaviour
     }
 
     /// <summary>
-    /// デスマッチ開始
+    /// チームバトル開始
     /// </summary>
     public void GameStart()
     {

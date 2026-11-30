@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Analytics;
 
 /// <summary>
 /// ゲーム進行のクラス
@@ -75,11 +76,11 @@ public class MatchManager : NetworkBehaviour
             {
                 case (int)eGameType.Deathmatch:
                     //ここでセットする
-                    SystemManager.serverAction.TimerSetRequested(GameConst.MAX_DEATHMATCH_TIME);
+                    DeathMatchManager.instance.GameStart();
                     break;
                 case (int)eGameType.TeamBattle:
                     //ここでセットする
-
+                    TeamBattleManager.instance.GameStart();
                     break;
             }
 
