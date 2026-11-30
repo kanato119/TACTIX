@@ -34,6 +34,7 @@ public class ServerActionData
 
     // ゲーム進行
     public event Action OnGameStart;
+    public event Action OnGameWait;
     public event Action OnGameEnd;
     public event Action OnMatchReset;
 
@@ -59,10 +60,31 @@ public class ServerActionData
     /// ? ←　null出ない時だけ
     /// Invoke() ← 登録されたメソッドを実行
     /// </summary>
-    
+
 
     //下に書かれている関数を書けばイベントを発火できるようになっています
+    //受け取るスクリプト別で分ける
+    // =================================================================
+    //      MatchManager
+    // =================================================================
 
+    // ゲーム進行
+    public void GameStart()
+        => OnGameStart?.Invoke();
+
+    public void GameWait()
+        => OnGameWait?.Invoke();
+
+    public void GameEnd()
+        => OnGameEnd?.Invoke();
+
+    public void MatchReset()
+        => OnMatchReset?.Invoke();
+
+
+    // =================================================================
+    //      TimeManager
+    // =================================================================
 
     // 時間制限
     public void TimerChanged(float time)
@@ -71,19 +93,19 @@ public class ServerActionData
     public void TimerEnd()
         => OnTimerEnd?.Invoke();
 
-    // ゲーム進行
-    public void GameStart()
-        => OnGameStart?.Invoke();
 
-    public void GameEnd()
-        => OnGameEnd?.Invoke();
-
-    public void MatchReset()
-        => OnMatchReset?.Invoke();
+    // =================================================================
+    //      ResultManager
+    // =================================================================
 
     // 勝利した側
     public void WinnerChanged(int winnerID)
         => OnWinnerChanged?.Invoke(winnerID);
+
+
+    // =================================================================
+    //      PlayerManager
+    // =================================================================
 
     // プレイヤー参加・退出
     public void PlayerJoined(ulong clientID)
@@ -96,8 +118,12 @@ public class ServerActionData
     public void PlayerDeathConfirmed(ulong clientID)
         => OnPlayerDeathConfirmed?.Invoke(clientID);
 
+
+    // =================================================================
+    //      ScoreManager
+    // =================================================================
+
     // スコア変更
     public void ScoreChanged(ulong clientID, int score)
         => OnScoreChanged?.Invoke(clientID, score);
-
 }

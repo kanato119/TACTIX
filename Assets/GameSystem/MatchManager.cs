@@ -35,10 +35,12 @@ public class MatchManager : NetworkBehaviour
         if (!IsServer) return;
         if (selectGame == null) return;
 
-        _actionData = new ServerActionData();
-
-        //時間が０になった時のイベントを取得する
+        //終了処理のイベント
         _actionData.OnTimerEnd += MatchFinish;
+        //ゲーム開始のイベント
+        _actionData.OnGameStart += PlayMatch;
+        //ゲーム開始前のイベント
+        _actionData.OnGameWait += WaitMatch;
 
     }
 
