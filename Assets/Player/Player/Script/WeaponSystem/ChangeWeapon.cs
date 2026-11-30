@@ -1,4 +1,3 @@
-using InfimaGames.LowPolyShooterPack;
 using System.Collections.Generic;
 using System.Globalization;
 using Unity.Netcode;
@@ -7,11 +6,10 @@ using UnityEngine;
 
 public class ChangeWeapon : NetworkBehaviour
 {
-
-
-
     [SerializeField]
     List<GameObject> gameObjects;
+
+    [SerializeField] private WeaponInventory weaponInventory;
 
     [SerializeField] GameObject AmmoCountText;
 
@@ -69,6 +67,56 @@ public class ChangeWeapon : NetworkBehaviour
     [ServerRpc]
     private void ViewWeaponsServerRpc(int numbers)
     {
+        Debug.Log("武器変更ServerRpcに入りました");
+        Debug.Log("変更する武器ID：" + numbers);
+        if (weaponInventory == null)
+        {
+            Debug.LogError("WeaponInventoryが取得できていません");
+            return;
+        }
+
+
+        Debug.Log("HasSubWeapon：" + weaponInventory.HasSubWeapon);
+        Debug.Log("SubWeaponID：" + weaponInventory.SubWeaponID.Value);
+        Debug.Log("HasMainWeapon：" + weaponInventory.HasMainWeapon);
+        Debug.Log("MainWeaponID：" + weaponInventory.MainWeaponID.Value);
+
+        switch ((eWeapons)numbers)
+        {
+            case eWeapons.Knife:
+                break;
+
+            case eWeapons.Pistol:
+                if (!weaponInventory.HasSubWeapon)
+                {
+                    Debug.Log("サブ武器を所持していません");
+                    return;
+                }
+
+                if (weaponInventory.SubWeaponID.Value != (int)eSubWepon.Pistol)
+                {
+                    Debug.Log("ピストルのIDが一致しません");
+                    return;
+                }
+                break;
+
+            case eWeapons.Assault:
+                if (!weaponInventory.HasMainWeapon)
+                {
+                    Debug.Log("メイン武器を所持していません");
+                    return;
+                }
+
+                if (weaponInventory.MainWeaponID.Value != (int)eMainWeapon.Assault)
+                {
+                    Debug.Log("アサルトのIDが一致しません");
+                    return;
+                }
+                break;
+
+            default:
+                return;
+        }
 
         // 番号のチェック
         if (numbers < 0 || numbers >= gameObjects.Count)
