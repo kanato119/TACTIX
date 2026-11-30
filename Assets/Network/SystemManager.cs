@@ -10,7 +10,6 @@ public class SystemManager : MonoBehaviour
     {
         //Manager関連の初期化
         await SessionManager.instance.Initalize();
-        DeathMatchManager.instance.Initialize();
 
 
         if (SceneSelectManager.instance == null) return;
