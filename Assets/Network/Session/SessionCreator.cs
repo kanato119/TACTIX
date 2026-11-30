@@ -19,6 +19,9 @@ public class SessionCreator : MonoBehaviour
     /// </summary>
     private IHostSession _session;
 
+    /// <summary>
+    /// クライアント持つ変数
+    /// </summary>
     private ISession _sessionJoiner;
 
     //マッチメイキングの二重実行を防止
@@ -118,8 +121,6 @@ public class SessionCreator : MonoBehaviour
         }
     }
 
-
-
     /// <summary>
     /// ゲームモードにあったセッションのマッチメイキング
     /// </summary>
@@ -152,7 +153,7 @@ public class SessionCreator : MonoBehaviour
         //セッションの検索
         var result = await MultiplayerService.Instance.QuerySessionsAsync(queryOptions);
 
-
+        //参加できるセッションはありません
         if (result.Sessions.Count == 0)
         {
             Debug.Log("参加できるセッションがありません");
@@ -160,20 +161,17 @@ public class SessionCreator : MonoBehaviour
             return;
         }
 
-
+        // 配列やList等のコレクションに格納されている要素を、先頭から1つずつ取り出して処理するための繰り返し分
         foreach (var sessionInfo in result.Sessions)
         {
-
             //条件に合ったセッションに参加
             _sessionJoiner = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionInfo.Id);
-
 
             //ネットワークの起動状態を確認
             DebugNetworkState();
 
             //Client側ではシーン遷移を実行しない
             //Host側のネットワークシーン遷移に同期させる
-
             return;
         }
 
