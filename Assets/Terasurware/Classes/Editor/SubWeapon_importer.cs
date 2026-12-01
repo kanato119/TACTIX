@@ -58,9 +58,10 @@ public class SubWeapon_importer : AssetPostprocessor {
 					cell = row.GetCell(5); p.TotalAmmon = (int)(cell == null ? 0 : cell.NumericCellValue);
 					cell = row.GetCell(6); p.Damage = (int)(cell == null ? 0 : cell.NumericCellValue);
 					cell = row.GetCell(7); p.HeadshotDamage = (int)(cell == null ? 0 : cell.NumericCellValue);
-					cell = row.GetCell(8); p.ReloadTime = (int)(cell == null ? 0 : cell.NumericCellValue);
+					cell = row.GetCell(8); p.ReloadTime = (float)(cell == null ? 0 : cell.NumericCellValue);
 					cell = row.GetCell(9); p.FireRate = (float)(cell == null ? 0 : cell.NumericCellValue);
 					cell = row.GetCell(10); p.RapidFire = (cell == null ? false : cell.BooleanCellValue);
+					cell = row.GetCell(11); p.Money = (int)(cell == null ? 0 : cell.NumericCellValue);
 						s.list.Add (p);
 					}
 					data.sheets.Add(s);

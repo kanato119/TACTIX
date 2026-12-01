@@ -16,7 +16,7 @@ MonoBehaviour:
   - name: SubWeapon
     list:
     - ID: 0
-      nameID: 1000
+      nameID: 0
       name: "\u30D4\u30B9\u30C8\u30EB"
       spriteName: Pistol
       Ammon: 15
@@ -26,3 +26,4 @@ MonoBehaviour:
       ReloadTime: 2
       FireRate: 0.1
       RapidFire: 0
+      Money: 300

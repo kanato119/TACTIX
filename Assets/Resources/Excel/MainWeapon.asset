@@ -26,6 +26,7 @@ MonoBehaviour:
       ReloadTime: 2
       FireRate: 0.13
       RapidFire: 1
+      Money: 500
     - ID: 0
       nameID: 0
       name: 
@@ -37,6 +38,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -48,6 +50,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -59,6 +62,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -70,6 +74,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -81,6 +86,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -92,6 +98,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -103,6 +110,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -114,6 +122,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -125,6 +134,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -136,6 +146,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -147,6 +158,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -158,6 +170,7 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0
     - ID: 0
       nameID: 0
       name: 
@@ -169,3 +182,4 @@ MonoBehaviour:
       ReloadTime: 0
       FireRate: 0
       RapidFire: 0
+      Money: 0

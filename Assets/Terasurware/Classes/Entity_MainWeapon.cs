@@ -25,9 +25,10 @@ public class Entity_MainWeapon : ScriptableObject
 		public int TotalAmmon;
 		public int Damage;
 		public int HeadshotDamage;
-		public int ReloadTime;
+		public float ReloadTime;
 		public float FireRate;
 		public bool RapidFire;
+		public int Money;
 	}
 }
 
