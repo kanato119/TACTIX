@@ -101,7 +101,7 @@ public class WeaponShop : NetworkBehaviour
 
         Debug.Log("武器購入成功！");
         Debug.Log("購入価格：" + price);
-        Debug.Log("残金：" + playerMoney.Money.Value);
+        Debug.Log("残金：" + playerMoney);
     }
 }
 

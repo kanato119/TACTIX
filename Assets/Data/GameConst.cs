@@ -74,6 +74,10 @@ public class GameConst
     // プレイヤーの最大HP
     public const int MAX_HP = 150;
 
+    //　プレイヤーの初期所持金
+    public const int INITIALIZE_MONEY = 800;
+
+
     // 部位ごとのダメージ倍率
     //武器ごとに倍率変えるなら武器のエクセルで変える
     public const float HEAD_DAMAGE_RATE = 2.0f;

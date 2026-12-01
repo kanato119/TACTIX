@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Player全体の管理
+/// Player個人のデータを管理するクラス
 /// </summary>
 public class PlayerManager : MonoBehaviour
 {
@@ -10,9 +10,22 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     public PlayerActionData actionData { get; private set; }
 
+    public PlayerMatchData matchData { get; private set; }
+
+    public ChangeWeapon changeWeapon { get; private set; }
+
+
+
     private void Awake()
     {
         // PlayerActionDataの初期化
         actionData = new PlayerActionData();
+        
+        matchData = new PlayerMatchData();
+
+        changeWeapon = new ChangeWeapon();
+    
     }
+
+
 }

@@ -1,45 +1,56 @@
-using UnityEngine;
 using Unity.Netcode;
 
 public class PlayerMoney : NetworkBehaviour
 {
-    private const int InitiaMoney = 800;
+    // PlayerMatchData
+    private int _money;
 
-    public NetworkVariable<int> Money = new NetworkVariable<int>(
-        InitiaMoney,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server);
+    private PlayerManager _playerManager;
 
-    public override void OnNetworkSpawn()
+    private PlayerActionData _actionData;
+    // •R‚Ã‚¯
+    public void Initialize(PlayerMatchData matchData)
     {
-        if(IsServer)
-        {
-            Money.Value = InitiaMoney;
-        }
+        _playerManager = GetComponent<PlayerManager>();
+
+        _actionData = _playerManager.actionData;
+        
+        _money = _playerManager.matchData.Money;
+    }
+
+    // •R‚Ã‚¯‰ğœ
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        _playerManager = null;
+        _money = 0;
     }
 
     /// <summary>
     /// ‚¨‹à‚ğŒ¸‚ç‚·
     /// </summary>
-    /// <param name="amount"></param>
-    /// <returns></returns>
     public bool SpendMoney(int amount)
     {
-        if (!IsServer || amount <= 0) return false;
-        if (Money.Value < amount) return false;
+        if (!IsServer || _playerManager == null || amount <= 0) return false;
+        if (_money < amount) return false;
 
-        Money.Value -= amount;
+        //‚¨‹à‚ğŒ¸‚ç‚·ƒCƒxƒ“ƒg‚ğ”­‰Î
+        _actionData.AmmoChanged(_money - amount);
+
         return true;
     }
 
     /// <summary>
     /// ‚¨‹à‚ğ‘‚â‚·
     /// </summary>
-    /// <param name="amount"></param>
     public void AddMoney(int amount)
     {
-        if (!IsServer || amount <= 0) return;
+        if (!IsServer || _playerManager == null || amount <= 0) return;
 
-        Money.Value += amount;
+        _actionData.AmmoChanged(_money + amount);
     }
+
+
+
 }
