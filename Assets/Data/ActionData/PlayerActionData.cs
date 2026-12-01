@@ -52,7 +52,9 @@ public class PlayerActionData
     // 復活完了
     public event Action OnPlayerRespawned;
 
-
+    public event Action<int> OnKillCountChanged;
+    public event Action<int> OnDeathCountChanged;
+    public event Action<int> OnMoneyChanged;
     // =========================
     // イベント発火用メソッド
     //　コードの意味はServer側に書いてます
@@ -117,4 +119,15 @@ public class PlayerActionData
     // 復活完了
     public void PlayerRespawned()
         => OnPlayerRespawned?.Invoke();
+
+    //キル数変更
+    public void KillCountChanged(int killCount)
+        => OnKillCountChanged?.Invoke(killCount);
+
+    public void DeathCountChanged(int deathCount)
+        => OnDeathCountChanged?.Invoke(deathCount);
+
+    public void MoneyChanged(int moneyCount)
+        => OnMoneyChanged?.Invoke(moneyCount);
+
 }
