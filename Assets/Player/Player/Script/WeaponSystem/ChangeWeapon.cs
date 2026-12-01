@@ -193,4 +193,17 @@ public class ChangeWeapon : NetworkBehaviour
                 return;
         }
     }
+
+    /// <summary>
+    /// サーバー側から武器を変更する
+    /// </summary>
+    public void SetWeaponOnServer(int weaponID)
+    {
+        if (!IsServer) return;
+
+        if (weaponID < 0 || weaponID >= gameObjects.Count)
+            return;
+
+        Weapons.Value = weaponID;
+    }
 }
