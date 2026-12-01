@@ -22,11 +22,7 @@ public class ChangeWeapon : NetworkBehaviour
         NetworkVariableWritePermission.Server//Server側だけが変更
         );
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
+    
     // Update is called once per frame
     void Update()
     {

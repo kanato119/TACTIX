@@ -43,19 +43,5 @@ public class PlayerMatchData
     public string ReName(string newName)
         => PlayerName = newName;
 
-    // お金を追加
-    public void AddMoney(int amount)
-    {
-        if (amount <= 0) return;
-        Money += amount;
-    }
-
-    // お金を消費
-    public bool SpendMoney(int amount)
-    {
-        if (amount <= 0 || Money < amount) return false;
-
-        Money -= amount;
-        return true;
-    }
+   
 }
