@@ -26,6 +26,7 @@ public class SubWeaponData : MonoBehaviour
     // 連射可能
     public bool IsRapidFire;
 
+    public int Money;
     private void Awake()
     {
         SubWeaponDatas();
@@ -59,5 +60,6 @@ public class SubWeaponData : MonoBehaviour
         ReloadTime = data.ReloadTime;
         ShootInterval = data.FireRate;
         IsRapidFire = data.RapidFire;
+        Money = data.Money;
     }
 }

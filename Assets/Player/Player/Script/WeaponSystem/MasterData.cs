@@ -34,7 +34,9 @@ public class MasterData : MonoBehaviour
             {
                 if(param.ID == weaponID)
                 {
-                    dataMainWeapon = param; 
+                    dataMainWeapon = param;
+                    Debug.Log("MainWeapon取得成功 ID：" + param.ID
+                    + " Money：" + param.Money);
                     break;
                 }
             }
@@ -50,6 +52,8 @@ public class MasterData : MonoBehaviour
                 if(param.ID == weaponID)
                 {
                     dataSubWeapon = param;
+                    Debug.Log("SubWeapon取得成功 ID：" + param.ID
+                    + " Money：" + param.Money);
                     break;
                 }
             }
