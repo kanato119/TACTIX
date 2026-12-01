@@ -1,3 +1,5 @@
+using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -6,15 +8,40 @@ using UnityEngine;
 public class PlayerMatchData
 {
 
-    public string PlayerName;
+
+    public NetworkVariable<string> PlayerName = new NetworkVariable<string>(
+        "Unknown",
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+        );
+
     //キル数
-    public int KillCount;
+    public NetworkVariable<int> KillCount = new NetworkVariable<int>(
+        0,//初期値
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+        );
+    
     //デス数
-    public int DeathCount;
+    public NetworkVariable<int> DeathCount = new NetworkVariable<int>(
+        0,//初期値
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+        );
+    
     //アシスト数
-    public int AssistCount;
+    public NetworkVariable<int> AssistCount = new NetworkVariable<int>(
+        0,//初期値
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+        );
+    
     //金
-    public int Money;
+    public NetworkVariable<int> Money = new NetworkVariable<int>(
+        0,//初期値
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+        );
 
 
 }

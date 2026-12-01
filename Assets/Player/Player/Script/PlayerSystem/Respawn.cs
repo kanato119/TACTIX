@@ -18,17 +18,6 @@ public class Respawn : MonoBehaviour
         instance = this;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-    }
-
     public void Respawn_Mode(GameObject obj)
     {
 
@@ -54,9 +43,6 @@ public class Respawn : MonoBehaviour
 
         obj.transform.position = spawnPoint.position;
 
-        //PlayerHP.NOW_HP = 150;
-
         obj.SetActive(true);
-
     }
 }
