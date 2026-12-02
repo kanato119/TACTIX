@@ -1,6 +1,7 @@
 using System;
 using Unity.Collections;
 using Unity.Netcode;
+using UnityEditor.PackageManager;
 
 
 //データにして渡している理由は
@@ -27,6 +28,8 @@ public struct DeathMatchRankingData :
     public int KillCount;
 
     public int Rank;
+    
+    public ulong ClientId;
 
     //キル数を保存する
     public void NetworkSerialize<T>(BufferSerializer<T> serializer)
@@ -39,12 +42,15 @@ public struct DeathMatchRankingData :
         serializer.SerializeValue(ref PlayerName);
         serializer.SerializeValue(ref KillCount);
         serializer.SerializeValue(ref Rank);
+        serializer.SerializeValue(ref ClientId);
     }
 
     //DeathMatchRankingData同士の値を比較するためのインターフェース
     public bool Equals(DeathMatchRankingData other)
     {
         return PlayerName.Equals(other.PlayerName)
-            && KillCount == other.KillCount;
+            && KillCount == other.KillCount
+            && Rank == other.Rank
+            && ClientId == other.ClientId;
     }
 }

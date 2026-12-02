@@ -1,26 +1,26 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 
 /// <summary>
 /// デスマッチのキル数を表示する
 /// </summary>
-public class DeathMatchRanking : MonoBehaviour
+public class DeathMatchRanking : NetworkBehaviour
 {
 
     //キル判定orデス判定が起こったらイベントを購読しUIの数値を変更する
     [SerializeField]
     private MatchManager _matchManager;
 
-    //表示する人数
-    private int _rankingCount = 2;
-
-
     private ServerActionData _actionData;
 
-    private List<PlayerMatchData> _players;
+    private IReadOnlyList<PlayerMatchData> _players;
+    
+
+    private NetworkList<DeathMatchRankingData> _rankingList;
+
     private void Start()
     {
         if (_matchManager == null) return;
@@ -36,10 +36,16 @@ public class DeathMatchRanking : MonoBehaviour
         // イベント購読
         _actionData.OnPlayerDeathConfirmed += UpdateKillRanking;
 
+        _rankingList = new NetworkList<DeathMatchRankingData>();
+
     }
 
-    private void OnDestroy()
+
+    public override void OnNetworkDespawn()
     {
+        base.OnNetworkDespawn();
+
+
         if (_actionData != null)
         {
             _actionData.OnPlayerDeathConfirmed -= UpdateKillRanking;
@@ -79,11 +85,10 @@ public class DeathMatchRanking : MonoBehaviour
         //文字列の末尾に自動的に改行
 
         // 表示する人数を決定（最大2人）
-        int displayCount = Mathf.Min(_rankingCount, ranking.Count);
 
         StringBuilder sb = new StringBuilder();
 
-        for (int i = 0; i < displayCount; i++)
+        for (int i = 0; i < ranking.Count; i++)
         {
             sb.AppendLine(
                 $"{i + 1}位  {ranking[i].PlayerName}  {ranking[i].KillCount}キル"

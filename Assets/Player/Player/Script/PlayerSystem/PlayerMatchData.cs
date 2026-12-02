@@ -18,10 +18,21 @@ public class PlayerMatchData
     // 所持金
     public int Money { get; private set; }
 
+    public ulong ClientId { get; private set; }
     /// <summary>
     /// playerの味方判定
     /// </summary>
     private eMatchPosition _matchPosition;
+
+    /// <summary>
+    /// コンストラクタ
+    /// </summary>
+    /// <param name="clientId"></param>
+    public PlayerMatchData(ulong clientId)
+    {
+        ClientId = clientId;
+        ResetMatchData();
+    }
 
     // キル数加算
     public void AddKill()
