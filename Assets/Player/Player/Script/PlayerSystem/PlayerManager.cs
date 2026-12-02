@@ -14,7 +14,10 @@ public class PlayerManager : MonoBehaviour
 
     public ChangeWeapon changeWeapon { get; private set; }
 
-
+    /// <summary>
+    /// playerの味方判定
+    /// </summary>
+    private eMatchPosition _matchPosition;
 
     private void Awake()
     {
@@ -25,7 +28,17 @@ public class PlayerManager : MonoBehaviour
 
         changeWeapon = new ChangeWeapon();
     
+        _matchPosition = eMatchPosition.None;
     }
+    public eMatchPosition MatchPosition => _matchPosition;
 
+    /// <summary>
+    /// 自分のチームを設定する関数
+    /// </summary>
+    /// <param name="position"></param>
+    public void SetPlayerTeam(eMatchPosition position)
+    {
+        _matchPosition = position;
+    }
 
 }

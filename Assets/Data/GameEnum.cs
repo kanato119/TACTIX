@@ -71,6 +71,8 @@ public enum eMatchPosition
 {
     Inavalid = -1,
 
+    None,
+
     Enemy,
 
     Defense,

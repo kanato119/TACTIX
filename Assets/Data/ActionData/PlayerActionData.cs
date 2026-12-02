@@ -55,6 +55,7 @@ public class PlayerActionData
     public event Action<int> OnKillCountChanged;
     public event Action<int> OnDeathCountChanged;
     public event Action<int> OnMoneyChanged;
+
     // =========================
     // イベント発火用メソッド
     //　コードの意味はServer側に書いてます

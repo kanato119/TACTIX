@@ -17,7 +17,7 @@ public class TeamBattleManager: NetworkBehaviour
 
     private ServerActionData _actionData;
 
-    // デスマッチの進行状態
+    // チームバトルの進行状態
     private enum TeamBattlePhase
     {
         Invalid = -1,
@@ -49,7 +49,7 @@ public class TeamBattleManager: NetworkBehaviour
         // SystemManagerで作成した共有インスタンスを取得
         _actionData = SystemManager.serverAction;
 
-        if (_actionData != null) return;
+        if (_actionData == null) return;
 
         // イベント登録
         _actionData.OnGameStart += GameStart;
@@ -91,7 +91,7 @@ public class TeamBattleManager: NetworkBehaviour
         // カウントダウン開始
         _phase = TeamBattlePhase.Shopping;
 
-        _actionData.TimerSetRequested(GameConst.MAX_TEAMBATTLE_TIME);
+        _actionData.TimerSetRequested(GameConst.MAX_SHOPPING_TIME);
     }
 
     /// <summary>
@@ -112,7 +112,7 @@ public class TeamBattleManager: NetworkBehaviour
                 _actionData.BattleStarted();
 
                 // デスマッチの制限時間を設定
-                _actionData.TimerSetRequested(GameConst.MAX_SHOPPING_TIME);
+                _actionData.TimerSetRequested(GameConst.MAX_TEAMBATTLE_TIME);
 
                 break;
 
@@ -147,6 +147,15 @@ public class TeamBattleManager: NetworkBehaviour
         if (!IsServer) return;
 
         _phase = TeamBattlePhase.None;
+    }
+
+    /// <summary>
+    /// チーム分け
+    /// </summary>
+    private void TeamDivision()
+    {
+
+        
 
 
     }

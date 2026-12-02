@@ -9,7 +9,7 @@ public class PlayerMoney : NetworkBehaviour
 
     private PlayerActionData _actionData;
     // •R‚Ã‚¯
-    public void Initialize(PlayerMatchData matchData)
+    public void Initialize()
     {
         _playerManager = GetComponent<PlayerManager>();
 

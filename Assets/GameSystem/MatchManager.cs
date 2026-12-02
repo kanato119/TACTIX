@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Analytics;
@@ -14,13 +15,18 @@ public class MatchManager : NetworkBehaviour
     //Serverのアクションデータ
     private ServerActionData _actionData;
 
-    SessionManager selectGame;
 
     private int _gameType;
 
+    private List<PlayerMatchData> _playerList = new List<PlayerMatchData>();
+
+    public List<PlayerMatchData> PlayerList
+    {
+        get { return _playerList; }
+    }
+
     public int GetGameMode()
     {
-        _gameType = selectGame.GetGameTypeValue();
         return _gameType;
 
     }
@@ -34,8 +40,9 @@ public class MatchManager : NetworkBehaviour
 
         // サーバーだけイベントを登録
         if (!IsServer) return;
-        if (selectGame == null) return;
         _actionData = SystemManager.serverAction;
+
+        _gameType = SessionManager.instance.GetGameTypeValue();
 
         //終了処理のイベント
         _actionData.OnTimerEnd += MatchFinish;
@@ -47,11 +54,11 @@ public class MatchManager : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        if (!IsServer) return;
-
-        //登録イベント解除
-        _actionData.OnTimerEnd -= MatchFinish;
-        _actionData.OnGameStart -= PlayMatch;
+        if (IsServer && _actionData != null)
+        {
+            _actionData.OnTimerEnd -= MatchFinish;
+            _actionData.OnGameStart -= PlayMatch;
+        }
 
         base.OnNetworkDespawn();
     }
@@ -87,14 +94,6 @@ public class MatchManager : NetworkBehaviour
 
     }
 
-    private void Update()
-    {
-        if (!IsServer) return;
-        //マッチのステータスで処理を分ける
-
-        PlayMatch();
-
-    }
 
     /// <summary>
     /// マッチ終了時に呼ぶ処理
