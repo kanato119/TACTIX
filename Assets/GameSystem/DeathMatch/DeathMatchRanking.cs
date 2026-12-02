@@ -17,8 +17,6 @@ public class DeathMatchRanking : MonoBehaviour
     //表示する人数
     private int _rankingCount = 2;
 
-    [SerializeField]
-    TextMeshProUGUI m_TextMeshProUGUI;
 
     private ServerActionData _actionData;
 
@@ -92,7 +90,6 @@ public class DeathMatchRanking : MonoBehaviour
             );
         }
 
-        m_TextMeshProUGUI.text = sb.ToString();
     }
 
 }

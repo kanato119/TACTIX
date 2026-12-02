@@ -26,6 +26,8 @@ public struct DeathMatchRankingData :
 
     public int KillCount;
 
+    public int Rank;
+
     //キル数を保存する
     public void NetworkSerialize<T>(BufferSerializer<T> serializer)
         //IReaderWriter は NGOが用意しているインターフェース
@@ -36,6 +38,7 @@ public struct DeathMatchRankingData :
         //SerializeValue(送受信対象)
         serializer.SerializeValue(ref PlayerName);
         serializer.SerializeValue(ref KillCount);
+        serializer.SerializeValue(ref Rank);
     }
 
     //DeathMatchRankingData同士の値を比較するためのインターフェース

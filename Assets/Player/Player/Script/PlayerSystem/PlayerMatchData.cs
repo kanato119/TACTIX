@@ -18,6 +18,11 @@ public class PlayerMatchData
     // 所持金
     public int Money { get; private set; }
 
+    /// <summary>
+    /// playerの味方判定
+    /// </summary>
+    private eMatchPosition _matchPosition;
+
     // キル数加算
     public void AddKill()
         => KillCount++;
@@ -30,18 +35,29 @@ public class PlayerMatchData
     public void AddAssist()
         => AssistCount++;
 
-    public void ResetScore()
+    public eMatchPosition MatchPosition 
+        => _matchPosition;
+
+    public void ResetMatchData()
     {
 
         KillCount = 0;
         DeathCount = 0;
         AssistCount = 0;
         Money = GameConst.INITIALIZE_MONEY;
-
+        _matchPosition = eMatchPosition.None;
     }
 
-    public string ReName(string newName)
+    public void ReName(string newName)
         => PlayerName = newName;
 
-   
+    /// <summary>
+    /// 自分のチームを設定する関数
+    /// </summary>
+    /// <param name="position"></param>
+    public void SetPlayerTeam(eMatchPosition position)
+    {
+        _matchPosition = position;
+    }
+
 }
