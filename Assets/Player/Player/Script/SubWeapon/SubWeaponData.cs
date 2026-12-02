@@ -32,10 +32,16 @@ public class SubWeaponData : MonoBehaviour
         SubWeaponDatas();
     }
 
+    // 従来の呼び出しも残す
     public void SubWeaponDatas()
     {
-        int selectWeapon = (int)eSubWepon;
-        SubWeaponID = selectWeapon;
+        SubWeaponDatas((int)eSubWepon);
+    }
+
+    public void SubWeaponDatas(int weaponID)
+    {
+        SubWeaponID = weaponID;
+        eSubWepon = (eSubWepon)weaponID;
 
         if (MasterData.instance == null)
         {

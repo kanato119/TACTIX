@@ -9,6 +9,9 @@ public class ChangeWeapon : NetworkBehaviour
     [SerializeField]
     List<GameObject> gameObjects;
 
+    [SerializeField] List<GameObject> mainWeaponObjects;
+    [SerializeField] List<GameObject> subWeaponObjects;
+
     [SerializeField] private WeaponInventory weaponInventory;
 
     [SerializeField] GameObject AmmoCountText;
@@ -89,23 +92,12 @@ public class ChangeWeapon : NetworkBehaviour
                     return;
                 }
 
-                if (weaponInventory.SubWeaponID.Value != (int)eSubWepon.Pistol)
-                {
-                    Debug.Log("ピストルのIDが一致しません");
-                    return;
-                }
                 break;
 
             case eWeapons.Assault:
                 if (!weaponInventory.HasMainWeapon)
                 {
                     Debug.Log("メイン武器を所持していません");
-                    return;
-                }
-
-                if (weaponInventory.MainWeaponID.Value != (int)eMainWeapon.Assault)
-                {
-                    Debug.Log("アサルトのIDが一致しません");
                     return;
                 }
                 break;
@@ -168,6 +160,10 @@ public class ChangeWeapon : NetworkBehaviour
         //選択した番号を表示する
         gameObjects[numbers].SetActive(true);
 
+        if(numbers == (int)eWeapons.Assault)
+        {
+            UpdateMainWeaponModel(weaponInventory.MainWeaponID.Value);
+        }
 
         if (!IsOwner) return;
         //テキスト表示
@@ -201,5 +197,23 @@ public class ChangeWeapon : NetworkBehaviour
             return;
 
         Weapons.Value = weaponID;
+    }
+
+    private void UpdateMainWeaponModel(int weaponID)
+    {
+        if (mainWeaponObjects == null) return; 
+
+        foreach(GameObject weapon in mainWeaponObjects)
+        {
+            if(weapon != null)
+            {
+                weapon.SetActive(false);
+            }
+        }
+
+        if(weaponID < 0 || weaponID >= mainWeaponObjects.Count)
+            return;
+
+        mainWeaponObjects[weaponID].SetActive(true);
     }
 }

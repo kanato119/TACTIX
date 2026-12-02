@@ -61,6 +61,8 @@ public enum eMainWeapon
     /// アサルトライフル
     /// </summary>
     Assault,
+    Sniper,
+    Shotgun,
 }
 
 

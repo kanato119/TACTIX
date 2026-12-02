@@ -29,19 +29,18 @@ public class MainWeaponData : MonoBehaviour
     private void Awake()
     {
         MainWeaponDatas();
-
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
+    // 従来の呼び出しも残す
     public void MainWeaponDatas()
     {
-        int selectWeapon = (int)eMainWeapon;
-        MainWeaponID = selectWeapon;
+        MainWeaponDatas((int)eMainWeapon);
+    }
+
+    public void MainWeaponDatas(int weaponID)
+    {
+        MainWeaponID = weaponID;
+        eMainWeapon = (eMainWeapon)weaponID;
 
         if (MasterData.instance == null)
         {

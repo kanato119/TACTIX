@@ -16,25 +16,17 @@ public class WeaponShop : NetworkBehaviour
     private int equipID;
 
     /// <summary>
-    /// アサルト購入リクエスト
+    /// 武器購入リクエスト
     /// </summary>
-    public void BuyAssault()
+    private void BuyWeapon(int weaponID,bool isMainWeapon)
     {
         if (!IsOwner) return;
-        BuyWeaponServerRpc(true);
-    }
 
-    /// <summary>
-    /// ピストル購入リクエスト
-    /// </summary>
-    public void BuyPistol()
-    {
-        if (!IsOwner) return;
-        BuyWeaponServerRpc(false);
+        BuyWeaponServerRpc(weaponID, isMainWeapon);
     }
 
     [ServerRpc]
-    private void BuyWeaponServerRpc(bool isMainWeapon)
+    private void BuyWeaponServerRpc(int weaponID,bool isMainWeapon)
     {
         if (playerMoney == null || weaponInventory == null || changeWeapon == null)
         {
@@ -46,9 +38,8 @@ public class WeaponShop : NetworkBehaviour
         {
             if (mainWeaponData == null) return;
 
-            mainWeaponData.MainWeaponDatas();
+            mainWeaponData.MainWeaponDatas(weaponID);
             price = mainWeaponData.Money;
-            weaponID = mainWeaponData.MainWeaponID;
             equipID = (int)eWeapons.Assault;
             Debug.Log("アサルト価格：" + price);
         }
@@ -56,10 +47,8 @@ public class WeaponShop : NetworkBehaviour
         {
             if (subWeaponData == null) return;
 
-            subWeaponData.SubWeaponDatas();
-
+            subWeaponData.SubWeaponDatas(weaponID);
             price = subWeaponData.Money;
-            weaponID = subWeaponData.SubWeaponID;
             equipID = (int)eWeapons.Pistol;
             Debug.Log("ピストル価格：" + price);
         }
