@@ -39,7 +39,9 @@ public class PlayerMoney : NetworkBehaviour
         if (_money < amount) return false;
 
         //‚¨‹à‚ðŒ¸‚ç‚·ƒCƒxƒ“ƒg‚ð”­‰Î
-        _actionData.AmmoChanged(_money - amount);
+        _money -= amount;
+
+        _actionData.AmmoChanged(_money);
 
         return true;
     }
@@ -51,7 +53,9 @@ public class PlayerMoney : NetworkBehaviour
     {
         if (!IsServer || _playerManager == null || amount <= 0) return;
 
-        _actionData.AmmoChanged(_money + amount);
+        _money += amount;
+
+        _actionData.AmmoChanged(_money);
     }
 
 
