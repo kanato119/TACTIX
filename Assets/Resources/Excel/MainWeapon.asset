@@ -27,8 +27,20 @@ MonoBehaviour:
       FireRate: 0.13
       RapidFire: 1
       Money: 500
-    - ID: 0
-      nameID: 0
+    - ID: 1
+      nameID: 1001
+      name: AK
+      spriteName: AK
+      Ammon: 30
+      TotalAmmon: 100
+      Damage: 35
+      HeadshotDamage: 140
+      ReloadTime: 2
+      FireRate: 0.12
+      RapidFire: 1
+      Money: 400
+    - ID: 2
+      nameID: 1002
       name: 
       spriteName: 
       Ammon: 0
@@ -39,20 +51,8 @@ MonoBehaviour:
       FireRate: 0
       RapidFire: 0
       Money: 0
-    - ID: 0
-      nameID: 0
-      name: 
-      spriteName: 
-      Ammon: 0
-      TotalAmmon: 0
-      Damage: 0
-      HeadshotDamage: 0
-      ReloadTime: 0
-      FireRate: 0
-      RapidFire: 0
-      Money: 0
-    - ID: 0
-      nameID: 0
+    - ID: 3
+      nameID: 1003
       name: 
       spriteName: 
       Ammon: 0
