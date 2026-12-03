@@ -7,8 +7,6 @@ public class SubWeaponData : MonoBehaviour
 
     public int SubWeaponID;
 
-    public int MainWeaponID;
-
     //メイン武器かどうか
     public bool IsMainWeapon;
 
@@ -27,16 +25,16 @@ public class SubWeaponData : MonoBehaviour
     public bool IsRapidFire;
 
     public int Money;
-    private void Awake()
-    {
-        SubWeaponDatas();
-    }
+    //private void Awake()
+    //{
+    //    SubWeaponDatas();
+    //}
 
-    // 従来の呼び出しも残す
-    public void SubWeaponDatas()
-    {
-        SubWeaponDatas((int)eSubWepon);
-    }
+    //// 従来の呼び出しも残す
+    //public void SubWeaponDatas()
+    //{
+    //    SubWeaponDatas((int)eSubWepon);
+    //}
 
     public void SubWeaponDatas(int weaponID)
     {

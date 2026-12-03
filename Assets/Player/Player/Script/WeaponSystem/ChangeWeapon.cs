@@ -276,4 +276,14 @@ public class ChangeWeapon : NetworkBehaviour
 
         subWeaponObjects[weaponID].SetActive(true);
     }
+
+    public MainWeaponData GetMainWeaponData(int weaponID)
+    {
+        if (mainWeaponObjects == null) return null;
+
+        if (weaponID < 0 || weaponID >= mainWeaponObjects.Count)
+            return null;
+
+        return mainWeaponObjects[weaponID].GetComponent<MainWeaponData>();
+    }
 }

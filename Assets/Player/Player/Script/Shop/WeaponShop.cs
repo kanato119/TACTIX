@@ -8,7 +8,7 @@ public class WeaponShop : NetworkBehaviour
     [SerializeField] private ChangeWeapon changeWeapon;
 
     [Header("武器データ")]
-    [SerializeField] private MainWeaponData mainWeaponData;
+    //[SerializeField] private MainWeaponData mainWeaponData;
     [SerializeField] private SubWeaponData subWeaponData;
 
     private int price;
@@ -16,15 +16,15 @@ public class WeaponShop : NetworkBehaviour
 
 
     // アサルト購入ボタン
-    public void BuyAssault()
+    public void BuyMainWeapon(int weaponID)
     {
-        BuyWeapon(0, true);
+        BuyWeapon(weaponID, true);
     }
 
     // ピストル購入ボタン
-    public void BuyPistol()
+    public void BuySubWeapon(int weaponID)
     {
-        BuyWeapon(0, false);
+        BuyWeapon(weaponID, false);
     }
 
     /// <summary>
@@ -48,10 +48,12 @@ public class WeaponShop : NetworkBehaviour
 
         if (isMainWeapon)
         {
-            if (mainWeaponData == null) return;
+            MainWeaponData data = changeWeapon.GetMainWeaponData(weaponID);
 
-            mainWeaponData.MainWeaponDatas(weaponID);
-            price = mainWeaponData.Money;
+            if (data == null) return;
+
+            data.MainWeaponDatas(weaponID);
+            price = data.Money;
             equipID = (int)eWeapons.Assault;
             Debug.Log("アサルト価格：" + price);
         }
