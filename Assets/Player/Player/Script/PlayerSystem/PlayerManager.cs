@@ -21,10 +21,26 @@ public class PlayerManager : NetworkBehaviour
         // PlayerActionDataの初期化
         actionData = new PlayerActionData();
         
-        matchData = new PlayerMatchData(OwnerClientId);
+        //matchData = new PlayerMatchData(OwnerClientId);
 
         changeWeapon = new ChangeWeapon();
     
      
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        matchData = new PlayerMatchData(OwnerClientId);
+
+        PlayerMoney playerMoney =
+            transform.root.GetComponentInChildren<PlayerMoney>(true);
+
+        if (playerMoney == null)
+        {
+            Debug.LogError("PlayerMoneyがPlayerに付いていません");
+            return;
+        }
+
+        playerMoney.Initialize(this);
     }
 }

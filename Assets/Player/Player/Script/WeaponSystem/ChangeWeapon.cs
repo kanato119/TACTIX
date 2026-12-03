@@ -122,9 +122,27 @@ public class ChangeWeapon : NetworkBehaviour
         //武器変更イベントを登録
         Weapons.OnValueChanged += OnWeaponChanged;
 
+        weaponInventory.MainWeaponID.OnValueChanged += OnMainWeaponChanged;
+        weaponInventory.SubWeaponID.OnValueChanged += OnSubWeaponChanged;
+
         //初期武器を表示
         UpdateWeapon(Weapons.Value);
+
+        // 所持している武器のモデルを更新
+        UpdateMainWeaponModel(weaponInventory.MainWeaponID.Value);
+        UpdateSubWeaponModel(weaponInventory.SubWeaponID.Value);
     }
+
+    private void OnMainWeaponChanged(int oldValue, int newValue)
+    {
+        UpdateMainWeaponModel(newValue);
+    }
+
+    private void OnSubWeaponChanged(int oldValue, int newValue)
+    {
+        UpdateSubWeaponModel(newValue);
+    }
+
     /// <summary>
     /// ネットワークを切断した時
     /// </summary>
@@ -132,6 +150,9 @@ public class ChangeWeapon : NetworkBehaviour
     {
         //武器変更イベントから削除
         Weapons.OnValueChanged -= OnWeaponChanged;
+
+        weaponInventory.MainWeaponID.OnValueChanged -= OnMainWeaponChanged;
+        weaponInventory.SubWeaponID.OnValueChanged -= OnSubWeaponChanged;
     }
 
     //武器番号が変更された時
@@ -160,10 +181,27 @@ public class ChangeWeapon : NetworkBehaviour
         //選択した番号を表示する
         gameObjects[numbers].SetActive(true);
 
+        /*
         if(numbers == (int)eWeapons.Assault)
         {
             UpdateMainWeaponModel(weaponInventory.MainWeaponID.Value);
         }
+        */
+
+        switch((eWeapons)numbers)
+        {
+            case eWeapons.Knife:
+                break;
+
+            case eWeapons.Pistol:
+                UpdateSubWeaponModel(weaponInventory.SubWeaponID.Value);
+                break;
+
+            case eWeapons.Assault:
+                UpdateMainWeaponModel(weaponInventory.MainWeaponID.Value);
+                break;
+        }
+
 
         if (!IsOwner) return;
         //テキスト表示
@@ -199,6 +237,9 @@ public class ChangeWeapon : NetworkBehaviour
         Weapons.Value = weaponID;
     }
 
+    /// <summary>
+    /// メイン武器のモデルを切り替える
+    /// </summary>
     private void UpdateMainWeaponModel(int weaponID)
     {
         if (mainWeaponObjects == null) return; 
@@ -215,5 +256,24 @@ public class ChangeWeapon : NetworkBehaviour
             return;
 
         mainWeaponObjects[weaponID].SetActive(true);
+    }
+    /// <summary>
+    /// サブ武器のモデルを切り替える
+    /// </summary>
+    private void UpdateSubWeaponModel(int weaponID)
+    {
+        if (subWeaponObjects == null) return;
+
+        foreach (GameObject weapon in subWeaponObjects)
+        {
+            if(weapon != null)
+            {
+                weapon.SetActive(false);
+            }
+        }
+        if (weaponID < 0 || weaponID >= subWeaponObjects.Count)
+            return;
+
+        subWeaponObjects[weaponID].SetActive(true);
     }
 }

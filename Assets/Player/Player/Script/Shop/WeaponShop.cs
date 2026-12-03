@@ -12,8 +12,20 @@ public class WeaponShop : NetworkBehaviour
     [SerializeField] private SubWeaponData subWeaponData;
 
     private int price;
-    private int weaponID;
     private int equipID;
+
+
+    // アサルト購入ボタン
+    public void BuyAssault()
+    {
+        BuyWeapon(0, true);
+    }
+
+    // ピストル購入ボタン
+    public void BuyPistol()
+    {
+        BuyWeapon(0, false);
+    }
 
     /// <summary>
     /// 武器購入リクエスト
@@ -52,6 +64,8 @@ public class WeaponShop : NetworkBehaviour
             equipID = (int)eWeapons.Pistol;
             Debug.Log("ピストル価格：" + price);
         }
+
+        Debug.Log("残金：" + playerMoney);
 
         PurchaseWeapon(isMainWeapon, price, weaponID, equipID);
     }

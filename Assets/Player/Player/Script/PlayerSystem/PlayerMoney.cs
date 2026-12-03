@@ -1,4 +1,5 @@
 using Unity.Netcode;
+using UnityEngine;
 
 public class PlayerMoney : NetworkBehaviour
 {
@@ -9,13 +10,15 @@ public class PlayerMoney : NetworkBehaviour
 
     private PlayerActionData _actionData;
     // •R‚Ã‚¯
-    public void Initialize()
+    public void Initialize(PlayerManager playerManager)
     {
-        _playerManager = GetComponent<PlayerManager>();
+        _playerManager = playerManager;
 
         _actionData = _playerManager.actionData;
         
         _money = _playerManager.matchData.Money;
+
+        Debug.Log("‰ŠúŠ‹àF" + _money);
     }
 
     // •R‚Ã‚¯‰ğœ

@@ -51,6 +51,9 @@ public enum eSubWepon
     /// </summary>
     Pistol,
 
+    Revolver,
+
+    Ghost,
 }
 
 public enum eMainWeapon
