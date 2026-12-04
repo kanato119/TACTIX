@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -17,39 +16,59 @@ public class DeathMatchRanking : NetworkBehaviour
     private ServerActionData _actionData;
 
     private IReadOnlyList<PlayerMatchData> _players;
-    
 
-    private NetworkList<DeathMatchRankingData> _rankingList;
+    public NetworkList<DeathMatchRankingData> rankingList { get; private set; }
 
-    private void Start()
+    //自身のPlayerIDを識別するための関数
+    public ulong clientID;
+
+    private void Awake()
     {
-        if (_matchManager == null) return;
+        //networkのスポーン時より前に初期化する必要があるから
+        /*
+        Unityのライフサイクル
+        https://docs.unity3d.com/ja/2018.4/Manual/ExecutionOrder.html
+        
+        Awake() は OnNetworkSpawn() より先に呼ばれるため、
+        NetworkListはAwake()で初期化しておく。
 
-        // PlayerMatchDataを取得
-        _players = _matchManager.PlayerList;
+        OnNetworkSpawn() より後まで初期化しなかったら、ネットワークオブジェクトとしてスポーンした時点で
+        _rankingList がまだ null になってしまう可能性があるから
+         */
+        rankingList = new NetworkList<DeathMatchRankingData>();
+
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        if (!IsServer) return;
+
+        if (_matchManager == null) return;
 
         // ServerActionDataを取得
         _actionData = SystemManager.serverAction;
 
-        if (_actionData == null) return;
+        // PlayerMatchDataを取得
+        _players = _matchManager.PlayerList;
 
-        // イベント購読
-        _actionData.OnPlayerDeathConfirmed += UpdateKillRanking;
-
-        _rankingList = new NetworkList<DeathMatchRankingData>();
+        if (_actionData != null)
+        {
+            _actionData.OnPlayerDeathConfirmed += UpdateKillRanking;
+        }
 
     }
-
 
     public override void OnNetworkDespawn()
     {
         base.OnNetworkDespawn();
 
+        if (_actionData == null) return;
 
-        if (_actionData != null)
-        {
-            _actionData.OnPlayerDeathConfirmed -= UpdateKillRanking;
-        }
+        _actionData.OnPlayerDeathConfirmed -= UpdateKillRanking;
+
+
     }
 
 
@@ -58,6 +77,19 @@ public class DeathMatchRanking : NetworkBehaviour
     /// </summary>
     private void UpdateKillRanking(ulong clientID)
     {
+
+        if (!IsServer) return;
+
+        /*
+         順序
+        １．ランキングの初期化
+        ２.ランキングのループ
+        ３．各プレイヤーからの成績(PlayerMatchData)を参考にしてランキングの生成
+        ４.ランキングリストに最新のデータを登録する
+         */
+
+        //古いランキングを削除
+        rankingList.Clear();
 
         //OrderByDescending
         //指定した値を基準に降順（大きい順）にならび変えるLINQの関数
@@ -74,27 +106,30 @@ public class DeathMatchRanking : NetworkBehaviour
         //https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderbydescending?view=net-8.0
         //https://www.digibeatrix.com/csharp/uncategorized-ja/csharp-linq-orderby/
 
+        //キル数の多い順の降順で並び変え
         var ranking = _players
         .OrderByDescending(player => player.KillCount)
         .ToList();
 
-        //StringBuilder
-        //文字列を効率的に操作するためのクラス
+        //ランキングの順位
+        int rankings = 1;
 
-        //AppendLine
-        //文字列の末尾に自動的に改行
-
-        // 表示する人数を決定（最大2人）
-
-        StringBuilder sb = new StringBuilder();
-
-        for (int i = 0; i < ranking.Count; i++)
+        //Playerの成績をDataに格納する
+        foreach (var player in ranking)
         {
-            sb.AppendLine(
-                $"{i + 1}位  {ranking[i].PlayerName}  {ranking[i].KillCount}キル"
-            );
+
+            //Playerの試合データから、ネットワークで共有するランキング用のデータを作っている処理
+            DeathMatchRankingData data = new DeathMatchRankingData()
+            {
+                PlayerName = player.PlayerName,
+                KillCount = player.KillCount,
+                Rank = rankings++,//まだ追加したいことがあるならここの次の行に新しく書く
+                ClientId = player.ClientId,
+            };
+
+            //ランキングに登録
+            rankingList.Add(data);
         }
 
     }
-
 }

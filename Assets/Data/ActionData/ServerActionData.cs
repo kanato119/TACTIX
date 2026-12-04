@@ -58,6 +58,8 @@ public class ServerActionData
     // スコア変更
     public event Action<ulong, int> OnScoreChanged;
 
+
+
     // イベント発火用メソッド
 
 
@@ -145,4 +147,7 @@ public class ServerActionData
     // スコア変更
     public void ScoreChanged(ulong clientID, int score)
         => OnScoreChanged?.Invoke(clientID, score);
+
+
+
 }
