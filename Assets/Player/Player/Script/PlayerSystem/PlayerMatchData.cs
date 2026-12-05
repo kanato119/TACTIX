@@ -18,6 +18,8 @@ public class PlayerMatchData
     // 所持金
     public int Money { get; private set; }
 
+    public bool IsAlive { get; private set; }
+
     public ulong ClientId { get; private set; }
     /// <summary>
     /// playerの味方判定
@@ -48,6 +50,9 @@ public class PlayerMatchData
 
     public eMatchPosition MatchPosition 
         => _matchPosition;
+
+    public bool IsAlived()
+        => IsAlive;
 
     public void ResetMatchData()
     {
