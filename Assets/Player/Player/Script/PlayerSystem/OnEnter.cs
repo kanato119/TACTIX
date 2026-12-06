@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class OnEnter : MonoBehaviour
 {
-    [SerializeField] private PlayerMove playerMove;
+    [SerializeField] private PlayerJump playerJump;
 
     private void OnTriggerStay(Collider other)
     {
@@ -12,13 +12,13 @@ public class OnEnter : MonoBehaviour
         {
             Debug.Log("地面と触れている");
 
-            playerMove.grounded = true;
+            playerJump.SetGrounded(true);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
         Debug.Log("地面と離れている");
-        playerMove.grounded = false;
+        playerJump.SetGrounded(false);
     }
 }

@@ -833,7 +833,6 @@ MonoBehaviour:
   playerMoney: {fileID: 2623385171183855444}
   weaponInventory: {fileID: 7497991859476422833}
   changeWeapon: {fileID: 6487617128124486242}
-  mainWeaponData: {fileID: 5802038648249084469}
   subWeaponData: {fileID: 4503216741567989072}
 --- !u!1 &3236264831041868999
 GameObject:
@@ -1700,6 +1699,8 @@ GameObject:
   - component: {fileID: 6740130786746690232}
   - component: {fileID: 1733157831306833394}
   - component: {fileID: 8714035843599588111}
+  - component: {fileID: 6872612890412516544}
+  - component: {fileID: 3111204975636941872}
   m_Layer: 0
   m_Name: Player_1 4
   m_TagString: Enemy
@@ -1977,6 +1978,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &6872612890412516544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5315236170500659714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b92d15cb4b9e0e74f91d2a5e4ca42e54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerManager: {fileID: 8714035843599588111}
+  jumpForce: 14
+--- !u!114 &3111204975636941872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5315236170500659714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e579def98b4bc2f4faa3af6659f95bde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerManager: {fileID: 8714035843599588111}
 --- !u!1 &5439572962904158213
 GameObject:
   m_ObjectHideFlags: 0
@@ -2314,7 +2344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fac6906d1e83a584d85c33bc01534469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnEnter
-  playerMove: {fileID: 8643861033120120224}
+  playerJump: {fileID: 6872612890412516544}
 --- !u!1 &6399903193163699211
 GameObject:
   m_ObjectHideFlags: 0
@@ -3663,18 +3693,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5788234897561497841}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5802038648249084469 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 60529833772669636, guid: b2ac7e0914c5c3e40b5ab41cedb9ee4d,
-    type: 3}
-  m_PrefabInstance: {fileID: 5788234897561497841}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5863690403150609698}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71814ad90b9590f41b7c1a82c996e36a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainWeaponData
 --- !u!1 &5863690403150609698 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 86680695245934035, guid: b2ac7e0914c5c3e40b5ab41cedb9ee4d,

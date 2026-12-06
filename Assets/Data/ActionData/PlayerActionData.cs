@@ -37,6 +37,19 @@ public class PlayerActionData
     // 移動・停止可否
     public event Action<bool> OnPlayerMoveStateChanged;
 
+    // =========================
+    // プレイヤー操作入力イベント
+    // =========================
+
+    // 移動入力
+    public event Action<Vector2> OnMoveInput;
+
+    // 走行入力
+    public event Action<bool> OnRunInput;
+
+    // ジャンプ入力
+    public event Action OnJumpInput;
+
     // ジャンプ
     public event Action OnPlayerJumped;
 
@@ -100,6 +113,22 @@ public class PlayerActionData
     // 移動・停止可否
     public void PlayerMoveStateChanged(bool canMove)
         => OnPlayerMoveStateChanged?.Invoke(canMove);
+
+    // =========================
+    // プレイヤー操作入力
+    // =========================
+
+    // 移動入力
+    public void MoveInput(Vector2 input)
+        => OnMoveInput?.Invoke(input);
+
+    // 走行入力
+    public void RunInput(bool isRunning)
+        => OnRunInput?.Invoke(isRunning);
+
+    // ジャンプ入力
+    public void JumpInput()
+        => OnJumpInput?.Invoke();
 
     // ジャンプ
     public void PlayerJumped()
