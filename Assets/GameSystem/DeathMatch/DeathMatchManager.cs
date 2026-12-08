@@ -43,15 +43,15 @@ public class DeathMatchManager : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
-        if (!IsServer) return;
-
-        // SystemManagerで作成した共有インスタンスを取得
         _actionData = SystemManager.serverAction;
 
-        if (_actionData != null) return;
-        
+        if (_actionData == null)
+        {
+            Debug.LogError("ServerActionDataが取得できませんでした");
+            return;
+        }
+
         // イベント登録
-        _actionData.OnGameStart += GameStart;
         _actionData.OnTimerEnd += TimerEnd;
         _actionData.OnMatchReset += MatchReset;
     }
@@ -61,7 +61,6 @@ public class DeathMatchManager : NetworkBehaviour
         if (IsServer && _actionData != null)
         {
             // イベント解除
-            _actionData.OnGameStart -= GameStart;
             _actionData.OnTimerEnd -= TimerEnd;
             _actionData.OnMatchReset -= MatchReset;
         }
@@ -70,8 +69,7 @@ public class DeathMatchManager : NetworkBehaviour
         {
             _instance = null;
         }
-
-        base.OnNetworkDespawn();
+        
     }
 
     /// <summary>
@@ -83,6 +81,8 @@ public class DeathMatchManager : NetworkBehaviour
 
         // 二重開始防止
         if (_phase != DeathMatchPhase.None) return;
+
+        Debug.Log("GameStart");
 
         // プレイヤーの配置など
         // 別クラスに処理を任せる
