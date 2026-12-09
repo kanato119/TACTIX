@@ -43,6 +43,8 @@ public class DeathMatchManager : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
+        if (!IsServer) return;
+
         _actionData = SystemManager.serverAction;
 
         if (_actionData == null)
@@ -52,6 +54,7 @@ public class DeathMatchManager : NetworkBehaviour
         }
 
         // イベント登録
+        _actionData.OnGameStart += GameStart;
         _actionData.OnTimerEnd += TimerEnd;
         _actionData.OnMatchReset += MatchReset;
     }
@@ -61,6 +64,7 @@ public class DeathMatchManager : NetworkBehaviour
         if (IsServer && _actionData != null)
         {
             // イベント解除
+            _actionData.OnGameStart -= GameStart;
             _actionData.OnTimerEnd -= TimerEnd;
             _actionData.OnMatchReset -= MatchReset;
         }
@@ -69,7 +73,8 @@ public class DeathMatchManager : NetworkBehaviour
         {
             _instance = null;
         }
-        
+
+        base.OnNetworkDespawn();
     }
 
     /// <summary>
@@ -89,6 +94,8 @@ public class DeathMatchManager : NetworkBehaviour
 
         // カウントダウン開始
         _phase = DeathMatchPhase.Countdown;
+
+        Debug.Log("DeathMatchManagerからタイマー設定を要求");
 
         _actionData.TimerSetRequested(GameConst.DEATHMATCH_COUNTDOWN);
     }
@@ -146,7 +153,6 @@ public class DeathMatchManager : NetworkBehaviour
         if (!IsServer) return;
 
         _phase = DeathMatchPhase.None;
-
 
     }
 }

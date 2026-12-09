@@ -54,7 +54,7 @@ public class GameConst
     public const float MAX_SHOPPING_TIME = 120.0f;
 
     //最大試合数
-    public const int MAX_TEAMBATTLE_COUNT = 5;
+    public const int MAX_TEAMBATTLE_MATCH_COUNT = 5;
 
     //必要勝利数
     public const int VICTORY_TEAMBATTLE_POINT = 3;

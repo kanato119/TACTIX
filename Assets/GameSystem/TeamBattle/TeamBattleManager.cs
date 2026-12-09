@@ -111,13 +111,14 @@ public class TeamBattleManager: NetworkBehaviour
                 // 実際の戦闘開始を通知
                 _actionData.BattleStarted();
 
-                // デスマッチの制限時間を設定
+                //チームバトルの制限時間を設定
                 _actionData.TimerSetRequested(GameConst.MAX_TEAMBATTLE_TIME);
 
                 break;
 
             case TeamBattlePhase.Battle:
 
+                if (_phase != TeamBattlePhase.Battle) return;
                 // 試合終了
                 GameFinish();
 

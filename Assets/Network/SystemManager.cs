@@ -16,6 +16,8 @@ public class SystemManager : MonoBehaviour
         //Server側でアクションデータを管理する
         serverAction = new ServerActionData();
 
+        Debug.Log("ServerActionDataの初期化完了");
+
         if (SceneSelectManager.instance == null) return;
 
     }

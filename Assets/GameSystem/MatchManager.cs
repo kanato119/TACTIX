@@ -84,7 +84,6 @@ public class MatchManager : NetworkBehaviour
         return client.PlayerObject.GetComponent<PlayerManager>();
     }
 
-
     // ========================================
     // ゲーム情報取得
     // ========================================
@@ -96,8 +95,6 @@ public class MatchManager : NetworkBehaviour
     {
         return _gameType;
     }
-
-
 
     // ========================================
     // 初期化・終了処理
@@ -124,7 +121,7 @@ public class MatchManager : NetworkBehaviour
         _gameType = SessionManager.instance.GetGameTypeValue();
 
         // 試合終了イベント
-        _actionData.OnTimerEnd += MatchFinish;
+        _actionData.OnGameEnd += MatchFinish;
 
         // ゲーム開始イベント
         _actionData.OnGameStart += PlayMatch;
@@ -147,7 +144,7 @@ public class MatchManager : NetworkBehaviour
         if (IsServer && _actionData != null)
         {
             // イベント購読解除
-            _actionData.OnTimerEnd -= MatchFinish;
+            _actionData.OnGameEnd -= MatchFinish;
             _actionData.OnGameStart -= PlayMatch;
             _actionData.OnPlayerJoined -= AddPlayer;
             _actionData.OnPlayerLeft -= RemovePlayer;
@@ -171,19 +168,28 @@ public class MatchManager : NetworkBehaviour
     {
         if (!IsServer) return;
 
+        Debug.Log("MatchManager：PlayMatch開始");
+
         if (TimeManager.Instance == null)
         {
             Debug.LogError("TimeManagerが存在しません");
             return;
         }
 
+        Debug.Log($"現在のGameType：{_gameType}");
+        Debug.Log($"参加人数：{_playerList.Count}");
+
         switch (_gameType)
         {
             case (int)eGameType.Deathmatch:
+                //Playerが1人以上いない場合は開始しない
+                if (_playerList.Count == 0) return;
                 DeathMatchManager.instance.GameStart();
                 break;
 
             case (int)eGameType.TeamBattle:
+                //Playerが8人揃っていない場合は開始しない
+                if (_playerList.Count != GameConst.MAX_MATCH_COUNT) return;
                 TeamBattleManager.instance.GameStart();
                 break;
         }

@@ -64,6 +64,8 @@ public class TimeManager : NetworkBehaviour
         _actionData.OnTimerSetRequested += StartTimer;
         //ゲームリセットのイベント
         _actionData.OnMatchReset += MatchReset;
+
+        Debug.Log("TimeManagerのイベント登録完了");
     }
 
     /// <summary>
@@ -108,6 +110,9 @@ public class TimeManager : NetworkBehaviour
     {
         if (!IsServer) return;
 
+        // ★追加
+        Debug.Log($"StartTimerが呼ばれました。設定時間：{time}");
+
         // すでに動いているタイマーを停止
         StopTimer();
 
@@ -122,6 +127,9 @@ public class TimeManager : NetworkBehaviour
         }
 
         isGames = true;
+
+        // ★追加
+        Debug.Log($"タイマー開始前：isGames = {isGames}");
 
         // StartCoroutine
         // コルーチンを開始するために使用されるUnityのメソッド
@@ -157,6 +165,9 @@ public class TimeManager : NetworkBehaviour
 
     public IEnumerator TimerServer()
     {
+        // ★追加
+        Debug.Log("TimerServerが開始されました");
+
         // 試合開始前・試合終了後は処理しない
         if (!isGames) yield break;
 
@@ -169,6 +180,9 @@ public class TimeManager : NetworkBehaviour
             if (!isGames) yield break;
 
             timer.Value = Mathf.Max(timer.Value - 1f, 0f);
+
+            // ★追加
+            Debug.Log($"残り時間：{timer.Value}");
 
             if (timer.Value <= 0)
             {
