@@ -1,7 +1,5 @@
-
 using System.Collections.Generic;
 using Unity.Netcode;
-using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -39,12 +37,39 @@ public class MatchManager : NetworkBehaviour
     /// <param name="clientId">追加するプレイヤーのClientId</param>
     public void AddPlayer(ulong clientId)
     {
+        if (!IsServer) return;
+        if (_actionData == null) return;
+
         // すでに登録されているか確認
         if (_playerList.Exists(p => p.ClientId == clientId))
             return;
 
         var playerData = new PlayerMatchData(clientId);
         _playerList.Add(playerData);
+
+
+        // 試合開始条件を確認
+        switch (_gameType)
+        {
+            case (int)eGameType.Deathmatch:
+
+                // 1人以上で開始
+                if (_playerList.Count >= 1)
+                {
+                    _actionData.GameStart();
+                }
+                break;
+
+            case (int)eGameType.TeamBattle:
+
+                // 8人揃ったら開始
+                if (_playerList.Count == GameConst.MAX_MATCH_COUNT)
+                {
+                    _actionData.GameStart();
+                }
+                break;
+        }
+
     }
 
     /// <summary>
@@ -107,29 +132,36 @@ public class MatchManager : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
+        Debug.Log("MatchManager：OnNetworkSpawn開始");
+
         // サーバーだけイベントを登録
-        if (!IsServer) return;
+        if (!IsServer)
+        {
+            Debug.Log("MatchManager：サーバーではないため終了");
+            return;
+        }
+
+        Debug.Log("MatchManager：サーバー確認完了");
 
         _actionData = SystemManager.serverAction;
 
-        // ServerActionDataが存在するか確認
         if (_actionData == null)
         {
-            Debug.LogError("ServerActionDataが初期化されていません");
+            Debug.LogError("MatchManager：ServerActionDataがnullです");
             return;
         }
+
+        Debug.Log("MatchManager：ServerActionData取得成功");
+
         _gameType = SessionManager.instance.GetGameTypeValue();
 
-        // 試合終了イベント
         _actionData.OnGameEnd += MatchFinish;
-
-        // ゲーム開始イベント
         _actionData.OnGameStart += PlayMatch;
-
-        // プレイヤー接続・切断イベント
         _actionData.OnPlayerJoined += AddPlayer;
         _actionData.OnPlayerLeft += RemovePlayer;
-        // すでに接続しているプレイヤーを登録
+
+        Debug.Log("MatchManagerのイベント登録完了");
+
         foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
         {
             AddPlayer(clientId);
@@ -160,6 +192,7 @@ public class MatchManager : NetworkBehaviour
     // ========================================
     // 試合進行
     // ========================================
+
 
     /// <summary>
     /// マッチ開始時に呼ぶ関数
