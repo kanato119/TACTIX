@@ -1875,14 +1875,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   ShowTopMostFoldoutHeaderGroup: 1
   currentSpeed: 0
-  moveSpeed: 1.3
-  runSpeed: 2.3
-  airMultiplier: 0.3
+  moveSpeed: 10
+  runSpeed: 20
+  airMultiplier: 0.2
+  airSpeed: 3
   fallMutipler: 1
-  jumpForce: 24
+  _playerManager: {fileID: 8714035843599588111}
+  _playerJump: {fileID: 6872612890412516544}
   groundDrag: 20
-  grounded: 0
-  isReadyToJump: 0
   orientation: {fileID: 8571902303732013707}
 --- !u!114 &893637094403239808
 MonoBehaviour:
@@ -1992,7 +1992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
   ShowTopMostFoldoutHeaderGroup: 1
   _playerManager: {fileID: 8714035843599588111}
-  jumpForce: 14
+  jumpForce: 27
 --- !u!114 &3111204975636941872
 MonoBehaviour:
   m_ObjectHideFlags: 0
