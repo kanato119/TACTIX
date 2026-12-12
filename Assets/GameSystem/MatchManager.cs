@@ -19,6 +19,9 @@ public class MatchManager : NetworkBehaviour
     // ゲームタイプ
     private int _gameType;
 
+    // ゲームが進行中かどうかのフラグ
+    private bool _isPlaying = false;
+
     // マッチ参加者のリスト
     private List<PlayerMatchData> _playerList
         = new List<PlayerMatchData>();
@@ -47,6 +50,7 @@ public class MatchManager : NetworkBehaviour
         var playerData = new PlayerMatchData(clientId);
         _playerList.Add(playerData);
 
+        if (_isPlaying == true) return;
 
         // 試合開始条件を確認
         switch (_gameType)
@@ -70,6 +74,8 @@ public class MatchManager : NetworkBehaviour
                 break;
         }
 
+        // ゲーム進行中に参加した場合は、ゲーム開始を通知する
+        _isPlaying = true;
     }
 
     /// <summary>
@@ -254,5 +260,7 @@ public class MatchManager : NetworkBehaviour
 
         // リザルトを出している間にリセットする
         _actionData.MatchReset();
+
+        _isPlaying = false;
     }
 }

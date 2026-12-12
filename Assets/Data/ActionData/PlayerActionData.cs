@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// Player側のアクション
@@ -68,6 +69,8 @@ public class PlayerActionData
     public event Action<int> OnKillCountChanged;
     public event Action<int> OnDeathCountChanged;
     public event Action<int> OnMoneyChanged;
+
+    public event Action OnPlayerShoot;
 
     // =========================
     // イベント発火用メソッド
@@ -159,5 +162,9 @@ public class PlayerActionData
 
     public void MoneyChanged(int moneyCount)
         => OnMoneyChanged?.Invoke(moneyCount);
+
+    //プレイヤーの射撃イベント
+    public void PlayerShoot()
+        => OnPlayerShoot?.Invoke();
 
 }

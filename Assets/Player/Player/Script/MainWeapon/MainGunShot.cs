@@ -1,9 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class MainGunShot : NetworkBehaviour
 {
@@ -39,6 +37,8 @@ public class MainGunShot : NetworkBehaviour
     private bool isReloading = false;
 
     MainWeaponData weaponData;
+
+    private PlayerActionData _actionData;
 
     ///networkvariable
     ///弾数の同機
@@ -86,7 +86,35 @@ public class MainGunShot : NetworkBehaviour
         TotalAmmo.Value = weaponData.MaxTotalAmmo;
     }
 
-    // Update is called once per frame
+    public override void OnNetworkSpawn()
+    {
+        if(!IsOwner) return;
+
+        base.OnNetworkSpawn();
+
+        _actionData.OnPlayerShoot += Shooting;
+
+
+
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+    }
+
+    //名前は仮
+    /// <summary>
+    /// Update処理を消すために作った関数
+    /// </summary>
+    private void Gun()
+    {
+        if (!IsOwner) return;   
+
+
+
+
+    }
 
 
     void Update()
