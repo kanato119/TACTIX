@@ -14,6 +14,7 @@ public class PlayerManager : NetworkBehaviour
 
     public ChangeWeapon changeWeapon { get; private set; }
 
+    public PlayerJump jump { get; private set; }
    
 
     private void Awake()
@@ -24,8 +25,9 @@ public class PlayerManager : NetworkBehaviour
         //matchData = new PlayerMatchData(OwnerClientId);
 
         changeWeapon = new ChangeWeapon();
-    
-     
+
+        jump = GetComponent<PlayerJump>();
+
     }
 
     public override void OnNetworkSpawn()

@@ -105,4 +105,11 @@ public class PlayerJump : NetworkBehaviour
             isReadyToJump = true;
         }
     }
+
+    public bool GetGround()
+    { 
+       return grounded;
+    }
+
+
 }

@@ -20,9 +20,6 @@ public class PlayerMove : NetworkBehaviour
     [Header("Plyer管理")]
     [SerializeField] private PlayerManager _playerManager;
 
-    [Header("PlayerJump機能")]
-    [SerializeField] private PlayerJump _playerJump;
-
     //地面の摩擦力
     [SerializeField] private float groundDrag = 5;
 
@@ -37,6 +34,8 @@ public class PlayerMove : NetworkBehaviour
 
     private bool isRunning = true;
 
+
+
     private void Awake()
     {
         //if (IsOwner) return;
@@ -46,11 +45,6 @@ public class PlayerMove : NetworkBehaviour
 
         if (_playerManager == null)
             _playerManager = GetComponent<PlayerManager>();
-        
-
-        if(_playerJump == null)
-            _playerJump = GetComponent<PlayerJump>();
-        
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -104,7 +98,7 @@ public class PlayerMove : NetworkBehaviour
         currentSpeed = isRunning ? runSpeed : moveSpeed;
 
         //地面と接触している場合
-        if (_playerJump.grounded)
+        if (_playerManager.jump.GetGround())
             //地面との摩擦を設定
             rb.linearDamping = groundDrag;
         else
@@ -148,7 +142,7 @@ public class PlayerMove : NetworkBehaviour
         Vector3 direction = moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
 
         //地面にいたら
-        if (_playerJump.grounded)
+        if (_playerManager.jump.GetGround())
         {
             rb.AddForce(direction.normalized * currentSpeed * 10f, ForceMode.Force);
         }
@@ -167,7 +161,7 @@ public class PlayerMove : NetworkBehaviour
         if (!IsOwner) return;
         Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 
-        float maxSpeed = _playerJump.grounded ? currentSpeed : airSpeed;
+        float maxSpeed = _playerManager.jump.GetGround() ? currentSpeed : airSpeed;
 
         if (flatVel.magnitude > maxSpeed)
         {
