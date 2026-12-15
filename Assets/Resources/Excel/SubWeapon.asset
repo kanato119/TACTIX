@@ -49,5 +49,17 @@ MonoBehaviour:
       HeadshotDamage: 78
       ReloadTime: 1.8
       FireRate: 0.11
-      RapidFire: 0
+      RapidFire: 1
       Money: 400
+    - ID: 3
+      nameID: 1003
+      name: PISTOL
+      spriteName: PISTOL
+      Ammon: 12
+      TotalAmmon: 48
+      Damage: 24
+      HeadshotDamage: 78
+      ReloadTime: 1.8
+      FireRate: 0.11
+      RapidFire: 0
+      Money: 0
