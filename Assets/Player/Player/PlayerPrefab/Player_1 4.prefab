@@ -1881,7 +1881,6 @@ MonoBehaviour:
   airSpeed: 3
   fallMutipler: 1
   _playerManager: {fileID: 8714035843599588111}
-  _playerJump: {fileID: 6872612890412516544}
   groundDrag: 20
   orientation: {fileID: 8571902303732013707}
 --- !u!114 &893637094403239808
@@ -2009,11 +2008,16 @@ MonoBehaviour:
   _playerManager: {fileID: 8714035843599588111}
   _moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b,
     type: 3}
+  _walkActionReference: {fileID: -8091575296652736988, guid: 052faaac586de48259a63d0c4782560b,
+    type: 3}
+  _moveCameraReference: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b,
+    type: 3}
   _jumpActionReference: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b,
     type: 3}
   _fireActionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b,
     type: 3}
-  _reloadActionReference: {fileID: 0}
+  _reloadActionReference: {fileID: -8095465454087668756, guid: 052faaac586de48259a63d0c4782560b,
+    type: 3}
 --- !u!1 &5439572962904158213
 GameObject:
   m_ObjectHideFlags: 0
@@ -2351,7 +2355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fac6906d1e83a584d85c33bc01534469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnEnter
-  playerJump: {fileID: 6872612890412516544}
+  _playerManager: {fileID: 8714035843599588111}
 --- !u!1 &6399903193163699211
 GameObject:
   m_ObjectHideFlags: 0
