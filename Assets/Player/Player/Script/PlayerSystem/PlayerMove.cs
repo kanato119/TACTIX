@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using System.Collections;
 
 public class PlayerMove : NetworkBehaviour
 {
@@ -33,8 +34,16 @@ public class PlayerMove : NetworkBehaviour
     private Rigidbody rb;
 
     private bool isRunning = true;
+    private Coroutine moveCoroutine;
+    private IEnumerator MoveCoroutine()
+    {
+        while (true)
+        {
+            yield return new WaitForFixedUpdate();
 
-
+            PhysicsUpdate();
+        }
+    }
 
     private void Awake()
     {
@@ -64,6 +73,8 @@ public class PlayerMove : NetworkBehaviour
     private void RunInput(bool isRun)
     {
         isRunning = isRun;
+
+        currentSpeed = isRunning ? runSpeed : moveSpeed;
     }
 
     public override void OnNetworkSpawn()
@@ -75,6 +86,10 @@ public class PlayerMove : NetworkBehaviour
         _playerManager.actionData.OnMoveInput += MoveInput;
 
         _playerManager.actionData.OnRunInput += RunInput;
+
+        _playerManager.jump.OnGroundChanged += GroundChanged;
+
+        moveCoroutine = StartCoroutine(MoveCoroutine());
     }
 
     public override void OnNetworkDespawn()
@@ -84,50 +99,19 @@ public class PlayerMove : NetworkBehaviour
             _playerManager.actionData.OnMoveInput -= MoveInput;
 
             _playerManager.actionData.OnRunInput -= RunInput;
+
+            _playerManager.jump.OnGroundChanged -= GroundChanged;
+        }
+
+        if (moveCoroutine != null)
+        {
+            StopCoroutine(moveCoroutine);
+            moveCoroutine = null;
         }
 
         base.OnNetworkDespawn();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        //network系統
-        if (!IsOwner) return;
-
-        currentSpeed = isRunning ? runSpeed : moveSpeed;
-
-        //地面と接触している場合
-        if (_playerManager.jump.GetGround())
-            //地面との摩擦を設定
-            rb.linearDamping = groundDrag;
-        else
-            //空中なら摩擦を0に
-            rb.linearDamping = 0;
-
-    }
-
-
-    private void FixedUpdate()
-    {
-        if (!IsOwner) return;
-
-        // プレイヤーの移動処理
-        MovePlayer();
-
-        //移動速度の制限
-        SpeedControl();
-
-        // Y方向の速度がマイナスなら落下中と判定
-        if (rb.linearVelocity.y < 0)
-        {
-            // 落下中のみ追加の重力を加えて、落下速度を速くする
-            rb.AddForce(
-                Vector3.up * Physics.gravity.y * (fallMutipler - 1),
-                ForceMode.Acceleration
-            );
-        }
-    }
 
 
     /// <summary>
@@ -168,6 +152,28 @@ public class PlayerMove : NetworkBehaviour
             Vector3 limitedVel = flatVel.normalized * maxSpeed;
 
             rb.linearVelocity = new Vector3(limitedVel.x, rb.linearVelocity.y, limitedVel.z);
+        }
+    }
+
+    private void GroundChanged(bool isGrounded)
+    {
+        if (isGrounded)
+            rb.linearDamping = groundDrag;
+        else
+            rb.linearDamping = 0;
+    }
+
+    private void PhysicsUpdate()
+    {
+        MovePlayer();
+        SpeedControl();
+
+        if (rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(
+                Vector3.up * Physics.gravity.y * (fallMutipler - 1),
+                ForceMode.Acceleration
+            );
         }
     }
 

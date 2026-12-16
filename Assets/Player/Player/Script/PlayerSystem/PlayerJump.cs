@@ -12,10 +12,15 @@ public class PlayerJump : NetworkBehaviour
     //接地状態
     public bool grounded {  get; private set; }
 
+    //接地状態が変わったときのイベント
+    public System.Action<bool> OnGroundChanged;
+
     //ジャンプ可能
     private bool isReadyToJump = true;
 
     private Rigidbody rb;
+
+
 
     private void Awake()
     {
@@ -104,6 +109,8 @@ public class PlayerJump : NetworkBehaviour
         {
             isReadyToJump = true;
         }
+
+        OnGroundChanged?.Invoke(grounded);
     }
 
     public bool GetGround()

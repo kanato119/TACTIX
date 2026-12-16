@@ -15,7 +15,8 @@ public class PlayerManager : NetworkBehaviour
     public ChangeWeapon changeWeapon { get; private set; }
 
     public PlayerJump jump { get; private set; }
-   
+
+    public PlayerController playerController { get; private set; }
 
     private void Awake()
     {
@@ -28,6 +29,7 @@ public class PlayerManager : NetworkBehaviour
 
         jump = GetComponent<PlayerJump>();
 
+        playerController = GetComponent<PlayerController>();
     }
 
     public override void OnNetworkSpawn()
