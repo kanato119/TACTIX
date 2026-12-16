@@ -40,6 +40,8 @@ public class MainGunShot : NetworkBehaviour
 
     private PlayerActionData _actionData;
 
+    private PlayerManager playerManager;
+
     ///networkvariable
     ///弾数の同機
     public NetworkVariable<int> AmmoCount = new NetworkVariable<int>(
@@ -64,9 +66,20 @@ public class MainGunShot : NetworkBehaviour
 
         playerNetworkObject = GetComponentInParent<NetworkObject>();
 
+        playerManager = GetComponentInParent<PlayerManager>();
+
         if (playerNetworkObject == null)
         {
             Debug.LogError("PlayerのNetworkObjectが見つかりません");
+        }
+
+        if (playerManager != null)
+        {
+            _actionData = playerManager.actionData;
+        }
+        else
+        {
+            Debug.LogError("PlayerManagerが見つかりません");
         }
 
     }
@@ -92,6 +105,12 @@ public class MainGunShot : NetworkBehaviour
 
         base.OnNetworkSpawn();
 
+        if (_actionData == null)
+        {
+            Debug.LogError("PlayerActionDataが取得できていません");
+            return;
+        }
+
         _actionData.OnPlayerShoot += Shooting;
 
 
@@ -100,6 +119,12 @@ public class MainGunShot : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        if (IsOwner && _actionData != null)
+        {
+            _actionData.OnPlayerShoot -= Shooting;
+        }
+
+
         base.OnNetworkDespawn();
     }
 
