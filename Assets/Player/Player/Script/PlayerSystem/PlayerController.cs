@@ -57,6 +57,12 @@ public class PlayerController : NetworkBehaviour
     private InputActionReference _moveActionReference;
 
     /// <summary>
+    /// 歩行・走行切り替えのインプット
+    /// </summary>
+    [SerializeField]
+    private InputActionReference _walkActionReference;
+
+    /// <summary>
     /// ジャンプ操作の入力アクション。
     /// </summary>
     [SerializeField]
@@ -79,6 +85,7 @@ public class PlayerController : NetworkBehaviour
     /// </summary>
     [SerializeField]
     private InputActionReference _reloadActionReference;
+
 
     /*
      
@@ -107,6 +114,11 @@ public class PlayerController : NetworkBehaviour
         _moveActionReference.action.performed += OnMove;
         _moveActionReference.action.canceled += OnMove;
         _moveActionReference.action.Enable();
+
+        //歩行・走行
+        _walkActionReference.action.performed += OnWalk;
+        _walkActionReference.action.canceled += OnWalk;
+        _walkActionReference.action.Enable();
 
         //カメラ操作
         _moveCameraReference.action.performed += OnCameraDirection;
@@ -140,6 +152,10 @@ public class PlayerController : NetworkBehaviour
         _moveActionReference.action.canceled -= OnMove;
         _moveActionReference.action.Disable();
 
+        _walkActionReference.action.performed -= OnWalk;
+        _walkActionReference.action.canceled -= OnWalk;
+        _walkActionReference.action.Disable();
+
         _moveCameraReference.action.performed -= OnCameraDirection;
         _moveCameraReference.action.canceled -= OnCameraDirection;
         _moveCameraReference.action.Disable();
@@ -171,6 +187,16 @@ public class PlayerController : NetworkBehaviour
 
         // PlayerManagerに入力値を渡す
         _playerManager.actionData.MoveInput(moveInput);
+    }
+
+    /// <summary>
+    /// 歩行・走行の入力
+    /// </summary>
+    private void OnWalk(InputAction.CallbackContext context)
+    {
+        bool isWalking = context.ReadValueAsButton();
+
+        _playerManager.actionData.RunInput(!isWalking);
     }
 
     private void OnCameraDirection(InputAction.CallbackContext context)
@@ -206,7 +232,7 @@ public class PlayerController : NetworkBehaviour
 
 
     /*
-     
+
     
 
     // Update is called once per frame
