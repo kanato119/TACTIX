@@ -72,6 +72,12 @@ public class PlayerActionData
 
     public event Action OnPlayerShoot;
 
+    /// <summary>
+    /// カメラ操作イベント
+    /// </summary>
+    public event Action<Vector2> OnCameraLookInput;
+
+
     // =========================
     // イベント発火用メソッド
     //　コードの意味はServer側に書いてます
@@ -121,6 +127,8 @@ public class PlayerActionData
     // プレイヤー操作入力
     // =========================
 
+
+
     // 移動入力
     public void MoveInput(Vector2 input)
         => OnMoveInput?.Invoke(input);
@@ -166,5 +174,8 @@ public class PlayerActionData
     //プレイヤーの射撃イベント
     public void PlayerShoot()
         => OnPlayerShoot?.Invoke();
+
+    public void CameraLookInput(Vector2 input)
+    => OnCameraLookInput?.Invoke(input);
 
 }

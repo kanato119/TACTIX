@@ -57,6 +57,12 @@ public class PlayerController : NetworkBehaviour
     private InputActionReference _moveActionReference;
 
     /// <summary>
+    /// ジャンプ操作の入力アクション。
+    /// </summary>
+    [SerializeField]
+    private InputActionReference _moveCameraReference;
+
+    /// <summary>
     /// ジャンプのインプット
     /// </summary>
     [SerializeField]
@@ -102,6 +108,12 @@ public class PlayerController : NetworkBehaviour
         _moveActionReference.action.canceled += OnMove;
         _moveActionReference.action.Enable();
 
+        //カメラ操作
+        _moveCameraReference.action.performed += OnCameraDirection;
+        _moveCameraReference.action.canceled += OnCameraDirection;
+        _moveCameraReference.action.Enable();
+
+
         // ジャンプ
         _jumpActionReference.action.performed += OnJump;
         _jumpActionReference.action.Enable();
@@ -127,6 +139,10 @@ public class PlayerController : NetworkBehaviour
         _moveActionReference.action.performed -= OnMove;
         _moveActionReference.action.canceled -= OnMove;
         _moveActionReference.action.Disable();
+
+        _moveCameraReference.action.performed -= OnCameraDirection;
+        _moveCameraReference.action.canceled -= OnCameraDirection;
+        _moveCameraReference.action.Disable();
 
         _jumpActionReference.action.performed -= OnJump;
         _jumpActionReference.action.Disable();
@@ -155,6 +171,15 @@ public class PlayerController : NetworkBehaviour
 
         // PlayerManagerに入力値を渡す
         _playerManager.actionData.MoveInput(moveInput);
+    }
+
+    private void OnCameraDirection(InputAction.CallbackContext context)
+    {
+        // 入力値を取得
+        Vector2 moveInput = context.ReadValue<Vector2>();
+
+        // PlayerManagerに入力値を渡す
+        _playerManager.actionData.CameraLookInput(moveInput);
     }
 
     private void OnJump(InputAction.CallbackContext context)

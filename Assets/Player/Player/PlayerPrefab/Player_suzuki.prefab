@@ -1312,9 +1312,9 @@ RectTransform:
   - {fileID: 6640507638220078501}
   m_Father: {fileID: 4945398627962040430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 180, y: -35}
   m_SizeDelta: {x: 135, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4375427012306107429
@@ -1846,7 +1846,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4053909809
+  GlobalObjectIdHash: 2442194521
   InScenePlacedSourceGlobalObjectIdHash: 1556803015
   m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
@@ -1881,7 +1881,6 @@ MonoBehaviour:
   airSpeed: 3
   fallMutipler: 1
   _playerManager: {fileID: 8714035843599588111}
-  _playerJump: {fileID: 6872612890412516544}
   groundDrag: 20
   orientation: {fileID: 8571902303732013707}
 --- !u!114 &893637094403239808
@@ -2009,6 +2008,7 @@ MonoBehaviour:
   _playerManager: {fileID: 8714035843599588111}
   _moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b,
     type: 3}
+  _moveCameraReference: {fileID: 0}
   _jumpActionReference: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b,
     type: 3}
   _fireActionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b,
@@ -2351,7 +2351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fac6906d1e83a584d85c33bc01534469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnEnter
-  playerJump: {fileID: 6872612890412516544}
+  _playerManager: {fileID: 0}
 --- !u!1 &6399903193163699211
 GameObject:
   m_ObjectHideFlags: 0
