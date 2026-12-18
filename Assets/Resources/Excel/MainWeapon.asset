@@ -16,30 +16,6 @@ MonoBehaviour:
   - name: MainWeapon
     list:
     - ID: 0
-      nameID: 1000
-      name: "\u30A2\u30B5\u30EB\u30C8\u30E9\u30A4\u30D5\u30EB"
-      spriteName: AssaultRifle
-      Ammon: 25
-      TotalAmmon: 100
-      Damage: 40
-      HeadshotDamage: 160
-      ReloadTime: 2
-      FireRate: 0.13
-      RapidFire: 1
-      Money: 500
-    - ID: 1
-      nameID: 1001
-      name: AK
-      spriteName: AK
-      Ammon: 30
-      TotalAmmon: 100
-      Damage: 35
-      HeadshotDamage: 140
-      ReloadTime: 2
-      FireRate: 0.12
-      RapidFire: 1
-      Money: 400
-    - ID: 2
       nameID: 1002
       name: RAVEN
       spriteName: RAVEN
@@ -51,7 +27,7 @@ MonoBehaviour:
       FireRate: 0.12
       RapidFire: 1
       Money: 800
-    - ID: 3
+    - ID: 1
       nameID: 1003
       name: PHANTOM
       spriteName: PHANTOM
@@ -63,7 +39,7 @@ MonoBehaviour:
       FireRate: 0.1
       RapidFire: 1
       Money: 900
-    - ID: 4
+    - ID: 2
       nameID: 1004
       name: FALCON
       spriteName: FALCON
@@ -75,31 +51,31 @@ MonoBehaviour:
       FireRate: 0.12
       RapidFire: 1
       Money: 700
-    - ID: 5
+    - ID: 3
       nameID: 1005
       name: TITAN
       spriteName: TITAN
-      Ammon: 0
-      TotalAmmon: 0
-      Damage: 0
-      HeadshotDamage: 0
-      ReloadTime: 0
-      FireRate: 0
-      RapidFire: 0
-      Money: 0
-    - ID: 6
+      Ammon: 25
+      TotalAmmon: 100
+      Damage: 40
+      HeadshotDamage: 160
+      ReloadTime: 2
+      FireRate: 0.13
+      RapidFire: 1
+      Money: 500
+    - ID: 4
       nameID: 1006
       name: CYCLONE
       spriteName: CYCLONE
-      Ammon: 0
-      TotalAmmon: 0
-      Damage: 0
-      HeadshotDamage: 0
-      ReloadTime: 0
-      FireRate: 0
-      RapidFire: 0
-      Money: 0
-    - ID: 7
+      Ammon: 30
+      TotalAmmon: 100
+      Damage: 35
+      HeadshotDamage: 140
+      ReloadTime: 2
+      FireRate: 0.12
+      RapidFire: 1
+      Money: 400
+    - ID: 5
       nameID: 1007
       name: DESTROYER
       spriteName: DESTROYER
@@ -111,7 +87,7 @@ MonoBehaviour:
       FireRate: 0
       RapidFire: 0
       Money: 0
-    - ID: 8
+    - ID: 6
       nameID: 1008
       name: STORM
       spriteName: STORM
@@ -123,7 +99,7 @@ MonoBehaviour:
       FireRate: 0
       RapidFire: 0
       Money: 0
-    - ID: 0
+    - ID: 7
       nameID: 0
       name: 
       spriteName: 
@@ -135,7 +111,7 @@ MonoBehaviour:
       FireRate: 0
       RapidFire: 0
       Money: 0
-    - ID: 0
+    - ID: 8
       nameID: 0
       name: 
       spriteName: 
@@ -147,6 +123,66 @@ MonoBehaviour:
       FireRate: 0
       RapidFire: 0
       Money: 0
+    - ID: 9
+      nameID: 0
+      name: 
+      spriteName: 
+      Ammon: 0
+      TotalAmmon: 0
+      Damage: 0
+      HeadshotDamage: 0
+      ReloadTime: 0
+      FireRate: 0
+      RapidFire: 0
+      Money: 0
+    - ID: 10
+      nameID: 0
+      name: 
+      spriteName: 
+      Ammon: 0
+      TotalAmmon: 0
+      Damage: 0
+      HeadshotDamage: 0
+      ReloadTime: 0
+      FireRate: 0
+      RapidFire: 0
+      Money: 0
+    - ID: 11
+      nameID: 0
+      name: 
+      spriteName: 
+      Ammon: 0
+      TotalAmmon: 0
+      Damage: 0
+      HeadshotDamage: 0
+      ReloadTime: 0
+      FireRate: 0
+      RapidFire: 0
+      Money: 0
+    - ID: 12
+      nameID: 1000
+      name: "\u30A2\u30B5\u30EB\u30C8\u30E9\u30A4\u30D5\u30EB"
+      spriteName: AssaultRifle
+      Ammon: 25
+      TotalAmmon: 100
+      Damage: 40
+      HeadshotDamage: 160
+      ReloadTime: 2
+      FireRate: 0.13
+      RapidFire: 1
+      Money: 500
+    - ID: 13
+      nameID: 1001
+      name: AK
+      spriteName: AK
+      Ammon: 30
+      TotalAmmon: 100
+      Damage: 35
+      HeadshotDamage: 140
+      ReloadTime: 2
+      FireRate: 0.12
+      RapidFire: 1
+      Money: 400
     - ID: 0
       nameID: 0
       name: 

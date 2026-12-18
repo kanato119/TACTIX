@@ -16,42 +16,6 @@ MonoBehaviour:
   - name: SubWeapon
     list:
     - ID: 0
-      nameID: 1000
-      name: GHOST
-      spriteName: GHOST
-      Ammon: 15
-      TotalAmmon: 45
-      Damage: 30
-      HeadshotDamage: 90
-      ReloadTime: 1.5
-      FireRate: 0.2
-      RapidFire: 0
-      Money: 200
-    - ID: 1
-      nameID: 1001
-      name: REAPER
-      spriteName: REAPER
-      Ammon: 6
-      TotalAmmon: 24
-      Damage: 55
-      HeadshotDamage: 165
-      ReloadTime: 2
-      FireRate: 0.65
-      RapidFire: 0
-      Money: 600
-    - ID: 2
-      nameID: 1002
-      name: SHADOW
-      spriteName: SHADOW
-      Ammon: 20
-      TotalAmmon: 80
-      Damage: 26
-      HeadshotDamage: 78
-      ReloadTime: 1.8
-      FireRate: 0.11
-      RapidFire: 1
-      Money: 400
-    - ID: 3
       nameID: 1003
       name: PISTOL
       spriteName: PISTOL
@@ -63,3 +27,39 @@ MonoBehaviour:
       FireRate: 0.11
       RapidFire: 0
       Money: 0
+    - ID: 1
+      nameID: 1000
+      name: GHOST
+      spriteName: GHOST
+      Ammon: 15
+      TotalAmmon: 45
+      Damage: 30
+      HeadshotDamage: 90
+      ReloadTime: 1.5
+      FireRate: 0.2
+      RapidFire: 0
+      Money: 200
+    - ID: 2
+      nameID: 1001
+      name: REAPER
+      spriteName: REAPER
+      Ammon: 6
+      TotalAmmon: 24
+      Damage: 55
+      HeadshotDamage: 165
+      ReloadTime: 2
+      FireRate: 0.65
+      RapidFire: 0
+      Money: 600
+    - ID: 3
+      nameID: 1002
+      name: SHADOW
+      spriteName: SHADOW
+      Ammon: 20
+      TotalAmmon: 80
+      Damage: 26
+      HeadshotDamage: 78
+      ReloadTime: 1.8
+      FireRate: 0.11
+      RapidFire: 1
+      Money: 400
