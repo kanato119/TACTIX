@@ -66,19 +66,11 @@ public class ChangeWeapon : NetworkBehaviour
     [ServerRpc]
     private void ViewWeaponsServerRpc(int numbers)
     {
-        Debug.Log("武器変更ServerRpcに入りました");
-        Debug.Log("変更する武器ID：" + numbers);
         if (weaponInventory == null)
         {
             Debug.LogError("WeaponInventoryが取得できていません");
             return;
         }
-
-
-        Debug.Log("HasSubWeapon：" + weaponInventory.HasSubWeapon);
-        Debug.Log("SubWeaponID：" + weaponInventory.SubWeaponID.Value);
-        Debug.Log("HasMainWeapon：" + weaponInventory.HasMainWeapon);
-        Debug.Log("MainWeaponID：" + weaponInventory.MainWeaponID.Value);
 
         switch ((eWeapons)numbers)
         {
@@ -222,6 +214,20 @@ public class ChangeWeapon : NetworkBehaviour
             default:
                 return;
         }
+
+        Debug.Log("===== 武器の状態確認 =====");
+
+        foreach (GameObject weapon in mainWeaponObjects)
+        {
+            Debug.Log("MainWeapon：" + weapon.name +
+                " / " + weapon.activeInHierarchy);
+        }
+
+        foreach (GameObject weapon in subWeaponObjects)
+        {
+            Debug.Log("SubWeapon：" + weapon.name +
+                " / " + weapon.activeInHierarchy);
+        }
     }
 
     /// <summary>
@@ -256,6 +262,9 @@ public class ChangeWeapon : NetworkBehaviour
             return;
 
         mainWeaponObjects[weaponID].SetActive(true);
+
+        Debug.Log("MainWeapon表示：" +
+    mainWeaponObjects[weaponID].activeInHierarchy);
     }
     /// <summary>
     /// サブ武器のモデルを切り替える
@@ -275,6 +284,9 @@ public class ChangeWeapon : NetworkBehaviour
             return;
 
         subWeaponObjects[weaponID].SetActive(true);
+
+        Debug.Log("SubWeapon表示：" +
+            subWeaponObjects[weaponID].activeInHierarchy);
     }
 
     public MainWeaponData GetMainWeaponData(int weaponID)
@@ -286,4 +298,15 @@ public class ChangeWeapon : NetworkBehaviour
 
         return mainWeaponObjects[weaponID].GetComponent<MainWeaponData>();
     }
+
+    public SubWeaponData GetSubWeaponData(int weaponID)
+    {
+        if (subWeaponObjects == null) return null;
+
+        if (weaponID < 0 || weaponID >= subWeaponObjects.Count)
+            return null;
+
+        return subWeaponObjects[weaponID].GetComponent<SubWeaponData>();
+    }
+
 }
