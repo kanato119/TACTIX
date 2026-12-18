@@ -407,14 +407,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1697050323
+  GlobalObjectIdHash: 2105297341
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -693,13 +693,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainWeaponData
   MainWeaponID: 2
   IsMainWeapon: 0
-  MaxAmmo: 0
-  MaxTotalAmmo: 0
-  Damage: 0
-  ReloadTime: 0
-  ShootInterval: 0
-  IsRapidFire: 0
-  Money: 0
+  MaxAmmo: 25
+  MaxTotalAmmo: 100
+  Damage: 40
+  ReloadTime: 2
+  ShootInterval: 0.12
+  IsRapidFire: 1
+  Money: 800
 --- !u!1 &4185337174727401185
 GameObject:
   m_ObjectHideFlags: 0
