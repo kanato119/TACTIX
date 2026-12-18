@@ -7,9 +7,6 @@ public class WeaponShop : NetworkBehaviour
     [SerializeField] private WeaponInventory weaponInventory;
     [SerializeField] private ChangeWeapon changeWeapon;
 
-    [Header("武器データ")]
-    //[SerializeField] private MainWeaponData mainWeaponData;
-    [SerializeField] private SubWeaponData subWeaponData;
 
     private int price;
     private int equipID;
@@ -59,10 +56,12 @@ public class WeaponShop : NetworkBehaviour
         }
         else
         {
-            if (subWeaponData == null) return;
+            SubWeaponData data = changeWeapon.GetSubWeaponData(weaponID);
 
-            subWeaponData.SubWeaponDatas(weaponID);
-            price = subWeaponData.Money;
+            if (data == null) return;
+
+            data.SubWeaponDatas(weaponID);
+            price = data.Money;
             equipID = (int)eWeapons.Pistol;
             Debug.Log("ピストル価格：" + price);
         }
@@ -78,7 +77,7 @@ public class WeaponShop : NetworkBehaviour
     private void PurchaseWeapon(bool isMainWeapon, int price, int weaponID, int equipID)
     {
         // 価格チェック
-        if (price <= 0)
+        if (price <= -1)
         {
             Debug.LogError("武器の価格が正しくありません");
             return;

@@ -45,7 +45,9 @@ public class MasterData : MonoBehaviour
 
     public void SubWeaponStatus(int weaponID)
     {
-        foreach(Entity_SubWeapon.Sheet sheet in subWeapon.sheets)
+        dataSubWeapon = null;
+
+        foreach (Entity_SubWeapon.Sheet sheet in subWeapon.sheets)
         {
             foreach(Entity_SubWeapon.Param param in sheet.list)
             {
@@ -54,7 +56,7 @@ public class MasterData : MonoBehaviour
                     dataSubWeapon = param;
                     Debug.Log("SubWeaponæ“¾¬Œ÷ IDF" + param.ID
                     + " MoneyF" + param.Money);
-                    break;
+                    return;
                 }
             }
         }

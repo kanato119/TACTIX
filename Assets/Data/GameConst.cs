@@ -75,7 +75,7 @@ public class GameConst
     public const int MAX_HP = 150;
 
     //　プレイヤーの初期所持金
-    public const int INITIALIZE_MONEY = 800;
+    public const int INITIALIZE_MONEY = 99999;
 
 
     // 部位ごとのダメージ倍率

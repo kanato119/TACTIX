@@ -144,9 +144,8 @@ public class MainGunShot : NetworkBehaviour
 
     void Update()
     {
-        if (!IsOwner) return;
 
-        Debug.Log("Updateに入りました");
+        if (!IsOwner) return;
 
         Shooting();
 
@@ -181,15 +180,12 @@ public class MainGunShot : NetworkBehaviour
         // 弾数チェック
         if (AmmoCount.Value <= 0)
         {
-            Debug.Log("弾切れ");
             return;
         }
 
         //射撃ボタン
         if (isFire && Time.time >= nextFireTime)
         {
-            Debug.Log("左クリックを検知しました");
-
             Fire();
             nextFireTime = Time.time + weaponData.ShootInterval;
         }
@@ -202,8 +198,6 @@ public class MainGunShot : NetworkBehaviour
     {
 
         if (!IsOwner) return;
-
-        Debug.Log("ServerRpcを呼び出します");
 
         recoilPattern.RecoilMath();
 
@@ -254,12 +248,8 @@ public class MainGunShot : NetworkBehaviour
     [ServerRpc]
     private void FireServerRpc(Vector3 position, Quaternion rotation)
     {
-        Debug.Log("ServerRpcに入りました");
-
         // 弾数を減らす
         AmmoCount.Value--;
-
-        Debug.Log("現在の弾数：" + AmmoCount.Value);
 
         // サーバー側で弾を生成
         GameObject bullet = Instantiate(
@@ -290,15 +280,12 @@ public class MainGunShot : NetworkBehaviour
 
         if (networkObject == null)
         {
-            Debug.LogError("弾にNetworkObjectがありません！");
             Destroy(bullet);
             return;
         }
 
         // ネットワーク上に生成
         networkObject.Spawn();
-
-        Debug.Log("ネットワーク上に弾を生成しました");
     }
 
     /// <summary>
@@ -322,8 +309,6 @@ public class MainGunShot : NetworkBehaviour
     {
         if (!IsOwner) yield return false;
 
-        Debug.Log("リロード開始");
-
         isNotShoot = true;
 
         yield return new WaitForSeconds(time);
@@ -340,9 +325,6 @@ public class MainGunShot : NetworkBehaviour
     [ServerRpc]
     void ReloadServerRpc()
     {
-
-        Debug.Log("リロード中");
-
         int reloadAmount = weaponData.MaxAmmo - AmmoCount.Value;
 
         int actualReloadAmount = Mathf.Min(reloadAmount, TotalAmmo.Value);
@@ -350,10 +332,6 @@ public class MainGunShot : NetworkBehaviour
         AmmoCount.Value += actualReloadAmount;
 
         TotalAmmo.Value -= actualReloadAmount;
-
-
-
-        Debug.Log("リロード完了");
     }
 
     /// <summary>
