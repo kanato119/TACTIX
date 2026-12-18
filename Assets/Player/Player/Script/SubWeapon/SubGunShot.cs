@@ -59,9 +59,6 @@ public class SubGunShot : NetworkBehaviour
     private void Awake()
     {
         instance = this;
-
-        weaponData = GetComponent<SubWeaponData>();
-
         weaponData = GetComponentInParent<SubWeaponData>();
 
         playerNetworkObject = GetComponentInParent<NetworkObject>();
@@ -87,8 +84,6 @@ public class SubGunShot : NetworkBehaviour
     void Update()
     {
         if (!IsOwner) return;
-
-        Debug.Log("Updateに入りました");
 
         Shooting();
 
@@ -145,8 +140,6 @@ public class SubGunShot : NetworkBehaviour
 
         if (!IsOwner) return;
 
-        Debug.Log("ServerRpcを呼び出します");
-
 
         //画面中央からRay
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
@@ -187,12 +180,9 @@ public class SubGunShot : NetworkBehaviour
     [ServerRpc]
     private void FireServerRpc(Vector3 position, Quaternion rotation)
     {
-        Debug.Log("ServerRpcに入りました");
 
         // 弾数を減らす
         AmmoCount.Value--;
-
-        Debug.Log("現在の弾数：" + AmmoCount.Value);
 
         // サーバー側で弾を生成
         GameObject bullet = Instantiate(
@@ -230,8 +220,6 @@ public class SubGunShot : NetworkBehaviour
 
         // ネットワーク上に生成
         networkObject.Spawn();
-
-        Debug.Log("ネットワーク上に弾を生成しました");
     }
 
     /// <summary>
@@ -255,8 +243,6 @@ public class SubGunShot : NetworkBehaviour
     {
         if (!IsOwner) yield return false;
 
-        Debug.Log("リロード開始");
-
         isNotShoot = true;
 
         yield return new WaitForSeconds(time);
@@ -274,8 +260,6 @@ public class SubGunShot : NetworkBehaviour
     void ReloadServerRpc()
     {
 
-        Debug.Log("リロード中");
-
         int reloadAmount = weaponData.MaxAmmo - AmmoCount.Value;
 
         int actualReloadAmount = Mathf.Min(reloadAmount, TotalAmmo.Value);
@@ -284,9 +268,6 @@ public class SubGunShot : NetworkBehaviour
 
         TotalAmmo.Value -= actualReloadAmount;
 
-
-
-        Debug.Log("リロード完了");
     }
 
     /// <summary>

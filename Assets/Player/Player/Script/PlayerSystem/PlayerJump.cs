@@ -63,23 +63,14 @@ public class PlayerJump : NetworkBehaviour
     [ServerRpc]
     private void JumpServerRpc()
     {
-        // ジャンプ可能か確認
-        Debug.Log("サーバー：ジャンプ要求を受信");
-
-        Debug.Log("IsServer：" + IsServer);
-        Debug.Log("IsKinematic：" + rb.isKinematic);
-        Debug.Log("UseGravity：" + rb.useGravity);
-        Debug.Log("Grounded：" + grounded);
 
         if (!grounded)
         {
-            Debug.Log("サーバー：接地していない");
             return;
         }
 
         if (!isReadyToJump)
         {
-            Debug.Log("サーバー：ジャンプできない");
             return;
         }
 
@@ -93,8 +84,6 @@ public class PlayerJump : NetworkBehaviour
             rb.linearVelocity.z);
 
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-
-        Debug.Log("サーバー：ジャンプ実行");
     }
 
     public void SetGrounded(bool isGrounded)
@@ -102,8 +91,6 @@ public class PlayerJump : NetworkBehaviour
         if (!IsServer) return;
 
         grounded = isGrounded;
-
-        Debug.Log("サーバー接地状態：" + grounded);
 
         if (grounded)
         {
