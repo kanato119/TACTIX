@@ -35,7 +35,7 @@ public class PlayerMoney : NetworkBehaviour
     /// </summary>
     public bool SpendMoney(int amount)
     {
-        if (!IsServer || _playerManager == null || amount <= 0) return false;
+        if (!IsServer || _playerManager == null || amount < 0) return false;
         if (_money < amount) return false;
 
         //‚¨‹à‚ðŒ¸‚ç‚·ƒCƒxƒ“ƒg‚ð”­‰Î
@@ -51,7 +51,7 @@ public class PlayerMoney : NetworkBehaviour
     /// </summary>
     public void AddMoney(int amount)
     {
-        if (!IsServer || _playerManager == null || amount <= 0) return;
+        if (!IsServer || _playerManager == null || amount < 0) return;
 
         _money += amount;
 
