@@ -48,6 +48,7 @@ public class MatchManager : NetworkBehaviour
             return;
 
         var playerData = new PlayerMatchData(clientId);
+
         _playerList.Add(playerData);
 
         if (_isPlaying == true) return;
@@ -86,6 +87,8 @@ public class MatchManager : NetworkBehaviour
     {
         var playerData = _playerList.Find(p => p.ClientId == clientId);
 
+        NetworkManager.Singleton.DisconnectClient(clientId);
+        
         if (playerData != null)
         {
             _playerList.Remove(playerData);
