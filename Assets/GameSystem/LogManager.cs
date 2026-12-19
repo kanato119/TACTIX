@@ -20,6 +20,8 @@ public class LogManager : NetworkBehaviour
 
     public static LogManager Instance { get; private set; }
 
+    private SystemManager _systemManager;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -56,7 +58,7 @@ public class LogManager : NetworkBehaviour
         // 各Managerのイベント購読解除
     }
 
-    private void UpdateLogs ()
+    private void UpdateKillLogs ()
     {
         
     }
