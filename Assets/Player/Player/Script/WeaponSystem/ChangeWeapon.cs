@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Globalization;
 using Unity.Netcode;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ChangeWeapon : NetworkBehaviour
@@ -25,7 +23,7 @@ public class ChangeWeapon : NetworkBehaviour
         NetworkVariableWritePermission.Server//Server側だけが変更
         );
 
-    
+
     // Update is called once per frame
     void Update()
     {
@@ -180,7 +178,7 @@ public class ChangeWeapon : NetworkBehaviour
         }
         */
 
-        switch((eWeapons)numbers)
+        switch ((eWeapons)numbers)
         {
             case eWeapons.Knife:
                 break;
@@ -194,6 +192,7 @@ public class ChangeWeapon : NetworkBehaviour
                 break;
         }
 
+        UpdateAmmonDisplay(numbers);
 
         if (!IsOwner) return;
         //テキスト表示
@@ -214,19 +213,23 @@ public class ChangeWeapon : NetworkBehaviour
             default:
                 return;
         }
+    }
 
-        Debug.Log("===== 武器の状態確認 =====");
+    private void UpdateAmmonDisplay(int weaponID)
+    {
+        if (!IsOwner) return;
 
-        foreach (GameObject weapon in mainWeaponObjects)
+        if ((eWeapons)weaponID == eWeapons.Assault)
         {
-            Debug.Log("MainWeapon：" + weapon.name +
-                " / " + weapon.activeInHierarchy);
+            mainWeaponObjects[weaponInventory.MainWeaponID.Value]
+                .GetComponentInChildren<MainGunShot>(true)
+                ?.ShowRemainingBullets();
         }
-
-        foreach (GameObject weapon in subWeaponObjects)
+        else if ((eWeapons)weaponID == eWeapons.Pistol)
         {
-            Debug.Log("SubWeapon：" + weapon.name +
-                " / " + weapon.activeInHierarchy);
+            subWeaponObjects[weaponInventory.SubWeaponID.Value]
+                .GetComponentInChildren<SubGunShot>(true)
+                ?.ShowRemainingBullets();
         }
     }
 
@@ -248,17 +251,17 @@ public class ChangeWeapon : NetworkBehaviour
     /// </summary>
     private void UpdateMainWeaponModel(int weaponID)
     {
-        if (mainWeaponObjects == null) return; 
+        if (mainWeaponObjects == null) return;
 
-        foreach(GameObject weapon in mainWeaponObjects)
+        foreach (GameObject weapon in mainWeaponObjects)
         {
-            if(weapon != null)
+            if (weapon != null)
             {
                 weapon.SetActive(false);
             }
         }
 
-        if(weaponID < 0 || weaponID >= mainWeaponObjects.Count)
+        if (weaponID < 0 || weaponID >= mainWeaponObjects.Count)
             return;
 
         mainWeaponObjects[weaponID].SetActive(true);
@@ -266,6 +269,7 @@ public class ChangeWeapon : NetworkBehaviour
         Debug.Log("MainWeapon表示：" +
     mainWeaponObjects[weaponID].activeInHierarchy);
     }
+
     /// <summary>
     /// サブ武器のモデルを切り替える
     /// </summary>
@@ -275,7 +279,7 @@ public class ChangeWeapon : NetworkBehaviour
 
         foreach (GameObject weapon in subWeaponObjects)
         {
-            if(weapon != null)
+            if (weapon != null)
             {
                 weapon.SetActive(false);
             }
