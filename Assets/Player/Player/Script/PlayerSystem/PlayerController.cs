@@ -134,6 +134,8 @@ public class PlayerController : NetworkBehaviour
         _fireActionReference.action.performed += OnFire;
         _fireActionReference.action.Enable();
 
+        _fireActionReference.action.canceled += OnFireCanceled;
+
         // リロード
         _reloadActionReference.action.performed += OnReload;
         _reloadActionReference.action.Enable();
@@ -165,6 +167,8 @@ public class PlayerController : NetworkBehaviour
 
         _fireActionReference.action.performed -= OnFire;
         _fireActionReference.action.Disable();
+
+        _fireActionReference.action.canceled -= OnFireCanceled;
 
         _reloadActionReference.action.performed -= OnReload;
         _reloadActionReference.action.Disable();
@@ -218,10 +222,15 @@ public class PlayerController : NetworkBehaviour
         _playerManager.actionData.PlayerShoot();
     }
 
+    private void OnFireCanceled(InputAction.CallbackContext context)
+    {
+        _playerManager.actionData.PlayerStopShoot();
+    }
+
     private void OnReload(InputAction.CallbackContext context)
     {
         // リロード処理を呼び出す
-        // _playerManager.actionData.ReloadInput();
+        _playerManager.actionData.ReloadInput();
     }
 
     private void OnSquat(InputAction.CallbackContext context)

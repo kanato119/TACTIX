@@ -72,6 +72,11 @@ public class PlayerActionData
 
     public event Action OnPlayerShoot;
 
+    // リロード入力
+    public event Action OnReloadInput;
+
+    public event Action OnPlayerStopShoot;
+
     /// <summary>
     /// カメラ操作イベント
     /// </summary>
@@ -174,6 +179,13 @@ public class PlayerActionData
     //プレイヤーの射撃イベント
     public void PlayerShoot()
         => OnPlayerShoot?.Invoke();
+
+    public void PlayerStopShoot()
+        =>OnPlayerStopShoot?.Invoke();
+
+    // リロード入力
+    public void ReloadInput()
+        => OnReloadInput?.Invoke();
 
     public void CameraLookInput(Vector2 input)
     => OnCameraLookInput?.Invoke(input);

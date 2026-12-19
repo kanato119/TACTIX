@@ -1,9 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class SubGunShot : NetworkBehaviour
 {
@@ -39,7 +37,11 @@ public class SubGunShot : NetworkBehaviour
 
     SubWeaponData weaponData;
 
-    private NetworkObject playerNetworkObject;
+    private PlayerActionData _actionData;
+
+    private PlayerManager playerManager;
+
+    private Coroutine shootingCoroutine;
 
     ///networkvariable
     ///弾数の同機
@@ -61,7 +63,16 @@ public class SubGunShot : NetworkBehaviour
         instance = this;
         weaponData = GetComponentInParent<SubWeaponData>();
 
-        playerNetworkObject = GetComponentInParent<NetworkObject>();
+        playerManager = GetComponentInParent<PlayerManager>();
+
+        if (playerManager != null)
+        {
+            _actionData = playerManager.actionData;
+        }
+        else
+        {
+            Debug.LogError("PlayerManagerが見つかりません");
+        }
     }
     // Start is called before the first frame update
     void Start()
@@ -78,57 +89,100 @@ public class SubGunShot : NetworkBehaviour
         TotalAmmo.Value = weaponData.MaxTotalAmmo;
     }
 
-    // Update is called once per frame
-
-
-    void Update()
+    public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
 
-        Shooting();
+        base.OnNetworkSpawn();
 
-        //リロード
-        if (Input.GetKeyDown(KeyCode.R) && !isReloading)
+        if (_actionData == null)
         {
-            if (AmmoCount.Value < weaponData.MaxAmmo && TotalAmmo.Value > 0)
-            {
-                isReloading = true;
-
-                StartCoroutine(Reload(weaponData.ReloadTime));
-            }
-        }
-
-        ShowRemainingBullets();
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    private void Shooting()
-    {
-        if (Time.timeScale == 0) return;
-        if (isReloading) return;
-        if (isNotShoot) return;
-
-        //メイン武器かどうかで連射できるかできないか
-        bool isFire = weaponData.IsRapidFire
-            ? Input.GetMouseButton(0)
-            : Input.GetMouseButtonDown(0);
-
-        // 弾数チェック
-        if (AmmoCount.Value <= 0)
-        {
-            Debug.Log("弾切れ");
+            Debug.LogError("PlayerActionDataが取得できていません");
             return;
         }
 
-        //射撃ボタン
-        if (isFire && Time.time >= nextFireTime)
+        AmmoCount.OnValueChanged += OnAmmoChanged;
+        TotalAmmo.OnValueChanged += OnAmmoChanged;
+
+        _actionData.OnPlayerShoot += Shooting;
+        _actionData.OnPlayerStopShoot += StopShooting;
+        _actionData.OnReloadInput += Reload;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        if (IsOwner && _actionData != null)
         {
-            Debug.Log("左クリックを検知しました");
+
+            AmmoCount.OnValueChanged -= OnAmmoChanged;
+            TotalAmmo.OnValueChanged -= OnAmmoChanged;
+
+            _actionData.OnPlayerShoot -= Shooting;
+            _actionData.OnPlayerStopShoot -= StopShooting;
+            _actionData.OnReloadInput -= Reload;
+
+        }
+
+
+        base.OnNetworkDespawn();
+    }
+
+    /// <summary>
+    /// リロード
+    /// </summary>
+    private void Reload()
+    {
+        // 装備していない武器なら何もしない
+        if (!gameObject.activeInHierarchy) return;
+
+        //リロード
+        if (isReloading) return;
+
+        if (AmmoCount.Value < weaponData.MaxAmmo && TotalAmmo.Value > 0)
+        {
+            isReloading = true;
+
+            StartCoroutine(Reloading(weaponData.ReloadTime));
+        }
+    }
+
+    /// <summary>
+    /// 射撃
+    /// </summary>
+    private void Shooting()
+    {
+        // SubWeaponが装備されていなければ終了
+        if (!gameObject.activeInHierarchy) return;
+
+        if (!IsOwner) return;
+        if (Time.timeScale == 0) return;
+        if (isReloading) return;
+        if (isNotShoot) return;
+        if (AmmoCount.Value <= 0) return;
+
+        // セミオート
+        if (!weaponData.IsRapidFire)
+        {
+            if (Time.time < nextFireTime) return;
 
             Fire();
             nextFireTime = Time.time + weaponData.ShootInterval;
+            return;
+        }
+
+        // フルオート
+        if (shootingCoroutine == null)
+        {
+            shootingCoroutine = StartCoroutine(ShootingCoroutine());
+        }
+    }
+
+    private void StopShooting()
+    {
+        if (shootingCoroutine != null)
+        {
+            StopCoroutine(shootingCoroutine);
+            shootingCoroutine = null;
         }
     }
 
@@ -225,7 +279,7 @@ public class SubGunShot : NetworkBehaviour
     /// <summary>
     /// 残弾数の表示
     /// </summary>
-    private void ShowRemainingBullets()
+    public void ShowRemainingBullets()
     {
 
         if (!IsOwner) return;
@@ -239,8 +293,9 @@ public class SubGunShot : NetworkBehaviour
     /// </summary>
     /// <param name="time"></param>
     /// <returns></returns>
-    private IEnumerator Reload(float time)
+    private IEnumerator Reloading(float time)
     {
+
         if (!IsOwner) yield return false;
 
         isNotShoot = true;
@@ -251,6 +306,21 @@ public class SubGunShot : NetworkBehaviour
         isReloading = false;
 
         ReloadServerRpc();
+    }
+
+    private IEnumerator ShootingCoroutine()
+    {
+        while (gameObject.activeInHierarchy && AmmoCount.Value > 0 && !isReloading)
+        {
+            if (Time.timeScale == 0 || isNotShoot)
+                break;
+
+            Fire();
+
+            yield return new WaitForSeconds(weaponData.ShootInterval);
+        }
+
+        shootingCoroutine = null;
     }
 
     /// <summary>
@@ -275,7 +345,14 @@ public class SubGunShot : NetworkBehaviour
     /// </summary>
     private void OnDisable()
     {
+        StopShooting();
+
         isNotShoot = false;
         isReloading = false;
+    }
+
+    private void OnAmmoChanged(int oldValue, int newValue)
+    {
+        ShowRemainingBullets();
     }
 }
