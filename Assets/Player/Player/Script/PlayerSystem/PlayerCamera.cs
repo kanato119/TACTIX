@@ -27,7 +27,7 @@ public class PlayerCamera : NetworkBehaviour
     [SerializeField] private RecoilPattern recoilPattern;
 
     private bool wasShooting;
-
+    private bool isShopOpen;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -68,6 +68,8 @@ public class PlayerCamera : NetworkBehaviour
     {
         if (!IsOwner) return;
 
+        if (isShopOpen) return;
+
 
         float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * Sens;
         float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * Sens;
@@ -86,8 +88,6 @@ public class PlayerCamera : NetworkBehaviour
             yRotation += recoilPattern.currentRecoilYPos;
 
             recoilPattern.ResetRecoil();
-
-
 
             wasShooting = false;
         }
@@ -111,5 +111,10 @@ public class PlayerCamera : NetworkBehaviour
         cameraX = Mathf.Clamp(cameraX, xViewpointControl, yViewpointControl);
 
         transform.rotation = Quaternion.Euler(cameraX, cameraY, 0);
+    }
+
+    public void SetShopOpen(bool isOpen)
+    {
+        isShopOpen = isOpen;
     }
 }

@@ -77,11 +77,14 @@ public class PlayerActionData
 
     public event Action OnPlayerStopShoot;
 
+    public event Action OnShopInput;
+
     /// <summary>
     /// カメラ操作イベント
     /// </summary>
     public event Action<Vector2> OnCameraLookInput;
 
+    public bool IsShopOpen { get; private set; }
 
     // =========================
     // イベント発火用メソッド
@@ -190,4 +193,11 @@ public class PlayerActionData
     public void CameraLookInput(Vector2 input)
     => OnCameraLookInput?.Invoke(input);
 
+    public void ShopInput()
+        =>OnShopInput?.Invoke();
+
+    public void SetShopOpen(bool isOpen)
+        =>IsShopOpen = isOpen;
+    
 }
+

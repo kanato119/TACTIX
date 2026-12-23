@@ -1,4 +1,5 @@
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -86,6 +87,8 @@ public class PlayerController : NetworkBehaviour
     [SerializeField]
     private InputActionReference _reloadActionReference;
 
+    [SerializeField]
+    private InputActionReference _shopActionReference;
 
     /*
      
@@ -143,6 +146,10 @@ public class PlayerController : NetworkBehaviour
         //// しゃがみ
         //_squatActionReference.action.performed += OnSquat;
         //_squatActionReference.action.Enable();
+
+        // ショップ
+        _shopActionReference.action.performed += OnShop;
+        _shopActionReference.action.Enable();
     }
 
     public override void OnNetworkDespawn()
@@ -176,6 +183,10 @@ public class PlayerController : NetworkBehaviour
         //_squatActionReference.action.performed -= OnSquat;
         //_squatActionReference.action.Disable();
 
+        // ショップ
+        _shopActionReference.action.performed -= OnShop;
+        _shopActionReference.action.Disable();
+
         base.OnNetworkDespawn();
     }
 
@@ -205,8 +216,14 @@ public class PlayerController : NetworkBehaviour
 
     private void OnCameraDirection(InputAction.CallbackContext context)
     {
+
         // 入力値を取得
         Vector2 moveInput = context.ReadValue<Vector2>();
+
+        if (_playerManager.actionData.IsShopOpen)
+        {
+            moveInput = Vector2.zero;
+        }
 
         // PlayerManagerに入力値を渡す
         _playerManager.actionData.CameraLookInput(moveInput);
@@ -219,6 +236,8 @@ public class PlayerController : NetworkBehaviour
 
     private void OnFire(InputAction.CallbackContext context)
     {
+        if (_playerManager.actionData.IsShopOpen) return;
+
         _playerManager.actionData.PlayerShoot();
     }
 
@@ -233,6 +252,11 @@ public class PlayerController : NetworkBehaviour
         _playerManager.actionData.ReloadInput();
     }
 
+    private void OnShop(InputAction.CallbackContext context)
+    {
+        // ショップを開閉する処理
+        _playerManager.actionData.ShopInput();
+    }
     private void OnSquat(InputAction.CallbackContext context)
     {
         // しゃがみ処理を呼び出す
